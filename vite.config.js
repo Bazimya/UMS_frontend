@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-const backend = 'http://127.0.0.1:5000';
+const backend = process.env.UMS_BACKEND || 'http://127.0.0.1:5000'; // override e.g. for an isolated test backend
 export default defineConfig({
   plugins: [react()],
   server: {

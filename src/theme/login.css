@@ -1,0 +1,141 @@
+/* Login page in the UMURYANGO design. Only loaded by views-manual/login.jsx; every class is prefixed umr-. */
+body.umr-login-body {
+  margin: 0;
+  background: #F5F7F5;
+  font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+  color: #27342E;
+}
+
+.umr-login {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------------------------------------------------------------- left: brand + picture */
+.umr-login__brand {
+  position: relative;
+  flex: 0 0 44%;
+  max-width: 620px;
+  background: #174D3A;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.umr-login__brand-text {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 64px 32px 24px;
+}
+.umr-login__brand h1 {
+  margin: 18px 0 0;
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #fff;
+}
+
+/* landscape at the bottom, fading into the green above it */
+.umr-login__picture {
+  position: relative;
+  height: 48%;
+  min-height: 240px;
+  background-size: cover;
+  background-position: center bottom;
+}
+.umr-login__picture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #174D3A 0%, rgba(23, 77, 58, .55) 30%, rgba(23, 77, 58, 0) 65%);
+}
+
+/* ---------------------------------------------------------------- right: form */
+.umr-login__panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+.umr-login__card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border: 1px solid #E4EAE6;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(23, 77, 58, .06), 0 10px 30px rgba(23, 77, 58, .07);
+  padding: 40px 36px 32px;
+}
+.umr-login__card h2 { margin: 0; text-align: center; font-size: 26px; font-weight: 700; color: #27342E; }
+.umr-login__hint { margin: 6px 0 28px; text-align: center; font-size: 14px; color: #718078; }
+
+.umr-label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: #27342E;
+}
+.umr-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.umr-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 14px;
+  margin-bottom: 18px;
+  border: 1px solid #E4EAE6;
+  border-radius: 10px;
+  background: #fff;
+  color: #718078;
+  transition: border-color .15s, box-shadow .15s;
+}
+.umr-field:focus-within { border-color: #267653; box-shadow: 0 0 0 3px rgba(38, 118, 83, .15); color: #267653; }
+.umr-field__icon { display: flex; }
+.umr-field input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  color: #27342E;
+}
+.umr-field input::placeholder { color: #718078; }
+
+.umr-login__link { color: #267653; font-size: 12px; font-weight: 500; text-decoration: underline; }
+.umr-login__link:hover { color: #174D3A; }
+
+.umr-login__submit {
+  width: 100%;
+  margin-top: 6px;
+  height: 46px;
+  border: none;
+  border-radius: 10px;
+  background: #174D3A;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s;
+}
+.umr-login__submit:hover { background: #267653; }
+.umr-login__submit:focus-visible { outline: 3px solid rgba(214, 173, 85, .7); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- small screens: brand on top */
+@media (max-width: 820px) {
+  .umr-login { flex-direction: column; }
+  .umr-login__brand { flex: none; max-width: none; }
+  .umr-login__brand-text { padding: 36px 24px 8px; }
+  .umr-login__brand h1 { font-size: 36px; }
+  .umr-login__picture { height: 160px; min-height: 0; }
+}

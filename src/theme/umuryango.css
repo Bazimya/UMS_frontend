@@ -1,0 +1,330 @@
+/*
+ * UMURYANGO theme - applied ONLY to the Isibo and Family pages.
+ * main.jsx adds the class "ums-theme" to <html> for the isibo, family and home (Family dashboard) routes;
+ * every rule here is scoped under html.ums-theme, so Umudugudu, Akagari and Login are not affected.
+ * The generated views use many inline styles, which is why most colour rules need !important.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+html.ums-theme {
+  --ums-primary: #174D3A;
+  --ums-secondary: #267653;
+  --ums-accent: #D6AD55;
+  --ums-bg: #F5F7F5;
+  --ums-card: #FFFFFF;
+  --ums-text: #27342E;
+  --ums-muted: #718078;
+  --ums-border: #E4EAE6;
+  --ums-primary-soft: #E8F1EC;
+  --ums-radius: 12px;
+  --ums-shadow: 0 1px 3px rgba(23, 77, 58, .06), 0 4px 14px rgba(23, 77, 58, .05);
+}
+
+/* ------------------------------------------------------------------ base */
+/* icon fonts (Font Awesome) are excluded, or the icons would turn into empty boxes */
+html.ums-theme body,
+html.ums-theme body *:not(svg, svg *, .fa, .fas, .far, .fab, .fal, [class*=" fa-"], [class^="fa-"]) {
+  font-family: 'Inter', 'Segoe UI', Roboto, sans-serif !important;
+}
+html.ums-theme body { background: var(--ums-bg) !important; color: var(--ums-text) !important; }
+html.ums-theme body :is(h1, h2, h3, h4, h5, h6) { color: var(--ums-text) !important; font-weight: 600; }
+html.ums-theme body :is(.text-muted, small, .small) { color: var(--ums-muted) !important; }
+html.ums-theme body a { color: var(--ums-secondary); }
+html.ums-theme body a:hover { color: var(--ums-primary); }
+html.ums-theme #content,
+html.ums-theme .main-content,
+html.ums-theme .main-container { background: var(--ums-bg) !important; }
+html.ums-theme #load_screen { background: var(--ums-bg) !important; }
+html.ums-theme .spinner-grow { color: var(--ums-secondary) !important; background-color: var(--ums-secondary) !important; }
+
+/* ------------------------------------------------------------------ top bar */
+html.ums-theme .header-container,
+html.ums-theme .header-container .header,
+html.ums-theme .header-container .navbar-item,
+html.ums-theme .header-container .nav-item,
+html.ums-theme .header-container .custom-dropdown-icon {
+  background-color: #fff !important;
+}
+html.ums-theme .header-container {
+  border-bottom: 1px solid var(--ums-border) !important;
+  box-shadow: 0 1px 6px rgba(23, 77, 58, .05) !important;
+}
+html.ums-theme .header-container .dropdown-toggle.btn {
+  background: var(--ums-bg) !important;
+  color: var(--ums-text) !important;
+  border: 1px solid var(--ums-border) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  font-weight: 500;
+}
+html.ums-theme .header-container :is(.fas, .fa, .feather, svg) { color: var(--ums-secondary) !important; }
+html.ums-theme .header-container .fa-bell,
+html.ums-theme .header-container .notification-dropdown :is(svg, .fas) { color: var(--ums-accent) !important; }
+html.ums-theme .header-container .search-form-control {
+  background: var(--ums-bg) !important;
+  border: 1px solid var(--ums-border) !important;
+  border-radius: 10px !important;
+}
+html.ums-theme .header-container .search-form-control:focus { border-color: var(--ums-secondary) !important; }
+
+/* brand box (avatar + name, top-left above the sidebar) */
+html.ums-theme .header-container .theme-brand {
+  background: var(--ums-primary) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+html.ums-theme .header-container .theme-brand :is(.nav-link, a, .sidebarCollapse, svg) { color: #fff !important; }
+html.ums-theme .header-container .theme-brand .nav-item { background: transparent !important; }
+html.ums-theme .header-container .theme-brand .navbar-logo { border: 2px solid var(--ums-accent); }
+
+/* dropdown menus */
+html.ums-theme .dropdown-menu {
+  border: 1px solid var(--ums-border) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--ums-shadow) !important;
+}
+html.ums-theme .dropdown-menu .dropdown-item:hover { background: var(--ums-primary-soft) !important; color: var(--ums-primary) !important; }
+
+/* ------------------------------------------------------------------ sidebar */
+html.ums-theme .sidebar-wrapper,
+html.ums-theme .sidebar-wrapper #sidebar,
+html.ums-theme .sidebar-wrapper .shadow-bottom,
+html.ums-theme .sidebar-theme {
+  background: var(--ums-primary) !important;
+  border-right: none !important;
+}
+html.ums-theme .sidebar-wrapper .shadow-bottom { display: none !important; }
+html.ums-theme #sidebar ul.menu-categories { padding: 12px 12px 24px; background: transparent !important; }
+html.ums-theme #sidebar ul.menu-categories li.menu > a,
+html.ums-theme #sidebar ul.menu-categories li.menu > .dropdown-toggle {
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  margin: 2px 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: background .15s ease;
+}
+html.ums-theme #sidebar ul.menu-categories li.menu > a :is(span, div, i) {
+  color: rgba(255, 255, 255, .88) !important;
+  font-style: normal !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+}
+html.ums-theme #sidebar ul.menu-categories li.menu > a :is(i, svg, .fas, .fa) {
+  color: rgba(255, 255, 255, .75) !important;
+}
+html.ums-theme #sidebar ul.menu-categories li.menu > a svg { stroke: rgba(255, 255, 255, .6) !important; }
+html.ums-theme #sidebar ul.menu-categories li.menu > a:hover,
+html.ums-theme #sidebar ul.menu-categories li.menu > a[aria-expanded="true"] {
+  background: rgba(255, 255, 255, .08) !important;
+}
+/* the first "dashboard" entry of both sidebars is an empty placeholder link */
+html.ums-theme #sidebar ul.menu-categories li.menu > a[href="#dashboard"] { display: none !important; }
+html.ums-theme #sidebar ul.menu-categories li.menu.active > a {
+  background: var(--ums-secondary) !important;
+}
+html.ums-theme #sidebar ul.menu-categories li.menu.active > a :is(span, div, i, svg) { color: #fff !important; }
+html.ums-theme #sidebar ul.menu-categories li.menu > a:hover :is(i, .fas, .fa) { color: var(--ums-accent) !important; }
+html.ums-theme #sidebar ul.menu-categories li.menu-heading .heading,
+html.ums-theme #sidebar ul.menu-categories li.menu-heading .heading span {
+  color: rgba(255, 255, 255, .5) !important;
+  font-size: 11px !important;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+/* sub-menus */
+html.ums-theme #sidebar ul.submenu { background: transparent !important; margin: 2px 0 6px; }
+html.ums-theme #sidebar ul.submenu > li > a {
+  color: rgba(255, 255, 255, .72) !important;
+  font-style: normal !important;
+  font-size: 13px !important;
+  border-radius: 8px;
+  padding: 7px 12px 7px 46px !important;
+}
+html.ums-theme #sidebar ul.submenu > li > a:hover,
+html.ums-theme #sidebar ul.submenu > li.active > a { color: #fff !important; background: rgba(255, 255, 255, .08) !important; }
+html.ums-theme #sidebar ul.submenu > li > a::before { background-color: var(--ums-accent) !important; }
+/* the plain (non-menu) links Family has at the bottom, e.g. Kwishyura */
+html.ums-theme #sidebar :is(a, span, i) { font-style: normal !important; }
+html.ums-theme #sidebar > ul > li:not(.menu) :is(a, span, i) { color: rgba(255, 255, 255, .88) !important; }
+
+/* ------------------------------------------------------------------ cards / widgets */
+html.ums-theme :is(.widget, .widget-content-area, .statbox, .social-feed-box, .panel, .card, .ibox, .ibox-content) {
+  background: var(--ums-card) !important;
+  border: 1px solid var(--ums-border) !important;
+  border-radius: var(--ums-radius) !important;
+  box-shadow: var(--ums-shadow) !important;
+}
+html.ums-theme .widget .widget-content { background: transparent !important; }
+html.ums-theme :is(.widget-heading, .widget-header) { border-bottom: 1px solid var(--ums-border); }
+html.ums-theme :is(.widget-heading, .widget-header) :is(h4, h5, h6, .widget-title) {
+  color: var(--ums-text) !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0;
+}
+html.ums-theme .card-header { background: #fff !important; border-bottom: 1px solid var(--ums-border) !important; }
+html.ums-theme .w-shadow-top,
+html.ums-theme .w-shadow-bottom { display: none !important; }
+
+/* timelines (announcements list on the right) */
+html.ums-theme .item-timeline .t-dot { border-color: var(--ums-border) !important; }
+html.ums-theme .item-timeline .t-dot > div,
+html.ums-theme .item-timeline .t-dot :is(.t-primary, .t-secondary, .t-success, .t-warning, .t-danger, .t-info, .t-dark) {
+  background: var(--ums-primary-soft) !important;
+  border-color: var(--ums-primary-soft) !important;
+  box-shadow: none !important;
+}
+html.ums-theme .item-timeline .t-dot svg { color: var(--ums-secondary) !important; stroke: var(--ums-secondary) !important; }
+html.ums-theme .item-timeline .t-meta-time,
+html.ums-theme .item-timeline .t-uppercontent p { color: var(--ums-muted) !important; }
+html.ums-theme .item-timeline .t-content a { color: var(--ums-secondary) !important; font-weight: 500; }
+html.ums-theme .item-timeline .t-content p { color: var(--ums-muted) !important; font-weight: 500 !important; font-size: 12px; }
+html.ums-theme .item-timeline .t-content h5 { color: var(--ums-text) !important; font-size: 13px; font-weight: 600 !important; }
+html.ums-theme .timeline-line .item-timeline .t-dot::before,
+html.ums-theme .timeline-line .item-timeline .t-dot::after { border-color: var(--ums-border) !important; }
+
+/* ------------------------------------------------------------------ buttons */
+html.ums-theme .btn {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+html.ums-theme :is(.btn-primary, .btn-success, .btn-info, .btn-secondary) {
+  background: var(--ums-secondary) !important;
+  border-color: var(--ums-secondary) !important;
+  color: #fff !important;
+}
+html.ums-theme :is(.btn-primary, .btn-success, .btn-info, .btn-secondary):hover {
+  background: var(--ums-primary) !important;
+  border-color: var(--ums-primary) !important;
+}
+html.ums-theme :is(.btn-primary, .btn-success, .btn-info, .btn-secondary) :is(i, svg, span) { color: #fff !important; }
+html.ums-theme :is(.btn-outline-primary, .btn-outline-success) {
+  color: var(--ums-secondary) !important;
+  border-color: var(--ums-secondary) !important;
+  background: transparent !important;
+}
+html.ums-theme :is(.btn-outline-primary, .btn-outline-success):hover { background: var(--ums-primary-soft) !important; }
+html.ums-theme .btn-warning { background: var(--ums-accent) !important; border-color: var(--ums-accent) !important; color: #fff !important; }
+html.ums-theme .btn-white { background: #fff !important; border: 1px solid var(--ums-border) !important; color: var(--ums-text) !important; }
+
+/* buttons that carry the icon class themselves (<a class="btn fa fa-camera"> Amafoto): text in Inter, glyph in FontAwesome */
+html.ums-theme .btn:is(.fa, .fas) {
+  font-family: 'Inter', 'Segoe UI', Roboto, sans-serif !important;
+  color: var(--ums-secondary) !important;
+  background: var(--ums-primary-soft) !important;
+  border: none !important;
+}
+html.ums-theme .btn:is(.fa, .fas)::before { font-family: FontAwesome !important; margin-right: 6px; }
+
+/* ------------------------------------------------------------------ forms */
+html.ums-theme .form-control,
+html.ums-theme .custom-select,
+html.ums-theme select,
+html.ums-theme textarea {
+  border: 1px solid var(--ums-border) !important;
+  border-radius: 10px !important;
+  background-color: #fff !important;
+  color: var(--ums-text) !important;
+  box-shadow: none !important;
+}
+html.ums-theme .form-control:focus,
+html.ums-theme .custom-select:focus,
+html.ums-theme select:focus,
+html.ums-theme textarea:focus {
+  border-color: var(--ums-secondary) !important;
+  box-shadow: 0 0 0 3px rgba(38, 118, 83, .15) !important;
+}
+html.ums-theme .form-control::placeholder { color: var(--ums-muted) !important; }
+html.ums-theme label { color: var(--ums-text) !important; font-weight: 500; }
+html.ums-theme :is(.custom-control-input:checked ~ .custom-control-label)::before {
+  background-color: var(--ums-secondary) !important;
+  border-color: var(--ums-secondary) !important;
+}
+
+/* ------------------------------------------------------------------ tables */
+html.ums-theme :is(.table, .main-content table) {
+  color: var(--ums-text) !important;
+  background: #fff;
+  border-collapse: collapse !important;
+  border: 1px solid var(--ums-border) !important;
+}
+html.ums-theme :is(.table, .main-content table) :is(thead, tfoot) tr { background: transparent !important; }
+html.ums-theme :is(.table, .main-content table) :is(thead, tfoot) th {
+  background: var(--ums-bg) !important;
+  color: var(--ums-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: .02em;
+  border-top: none !important;
+  border-bottom: 1px solid var(--ums-border) !important;
+}
+html.ums-theme :is(.table, .main-content table) :is(td, th) {
+  border: none !important;
+  border-bottom: 1px solid var(--ums-border) !important;
+  padding: 12px 14px !important;
+  vertical-align: middle;
+}
+html.ums-theme :is(.table, .main-content table) tfoot th { border-bottom: none !important; }
+html.ums-theme .dataTables_wrapper .dataTables_info {
+  color: var(--ums-muted) !important;
+  border: none !important;
+  background: transparent !important;
+  font-weight: 500 !important;
+}
+html.ums-theme .table-hover tbody tr:hover,
+html.ums-theme .table tbody tr:hover { background: #F9FBFA !important; }
+html.ums-theme .table-bordered { border-color: var(--ums-border) !important; }
+
+/* DataTables controls */
+html.ums-theme .dataTables_wrapper .dataTables_filter input,
+html.ums-theme .dataTables_wrapper .dataTables_length select {
+  border: 1px solid var(--ums-border) !important;
+  border-radius: 10px !important;
+}
+html.ums-theme .dataTables_wrapper .page-item .page-link {
+  border-radius: 8px !important;
+  border: none !important;
+  color: var(--ums-text) !important;
+  background: transparent !important;
+  margin: 0 2px;
+}
+html.ums-theme .dataTables_wrapper .page-item.active .page-link,
+html.ums-theme .pagination .page-item.active .page-link {
+  background: var(--ums-secondary) !important;
+  color: #fff !important;
+}
+
+/* ------------------------------------------------------------------ badges / status pills */
+html.ums-theme .badge {
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  padding: 4px 10px !important;
+  font-size: 11px !important;
+}
+html.ums-theme :is(.badge-success, .badge-primary, .outline-badge-success, .outline-badge-primary) {
+  background: #E3F4EA !important; color: var(--ums-secondary) !important; border-color: transparent !important;
+}
+html.ums-theme :is(.badge-warning, .outline-badge-warning) {
+  background: #FBF1DC !important; color: #A57A1E !important; border-color: transparent !important;
+}
+html.ums-theme :is(.badge-info, .outline-badge-info) {
+  background: #E3EEF8 !important; color: #2C6AA0 !important; border-color: transparent !important;
+}
+html.ums-theme :is(.badge-danger, .outline-badge-danger) {
+  background: #FBE5E3 !important; color: #B0392C !important; border-color: transparent !important;
+}
+
+/* ------------------------------------------------------------------ misc */
+html.ums-theme .nav-tabs .nav-link.active,
+html.ums-theme .nav-pills .nav-link.active {
+  color: var(--ums-secondary) !important;
+  border-color: var(--ums-secondary) !important;
+}
+html.ums-theme .nav-pills .nav-link.active { background: var(--ums-primary-soft) !important; }
+html.ums-theme .modal-content { border-radius: var(--ums-radius) !important; border: none !important; }
+html.ums-theme .modal-header { border-bottom: 1px solid var(--ums-border) !important; }
+html.ums-theme .footer-wrapper,
+html.ums-theme .footer-wrapper p { background: transparent !important; color: var(--ums-muted) !important; }
+html.ums-theme ::selection { background: rgba(38, 118, 83, .2); }
