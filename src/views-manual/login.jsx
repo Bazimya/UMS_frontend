@@ -9,7 +9,7 @@ import landscape from '../theme/login-landscape.jpg';
 // All the wording is the original's (application/views/login.php). It posts exactly what the original form
 // posted - username, password and the "login" button - to the same URL, so the Login controller behaves as before.
 
-function Logo({ size = 96 }) {
+export function Logo({ size = 96 }) {
   // house roof sheltering a family of three
   return (
     <svg width={size} height={size * 0.72} viewBox="0 0 100 72" fill="none" aria-hidden="true">
@@ -71,7 +71,7 @@ export default function View({ children = null }) {
 
               <div className="umr-label-row">
                 <label className="umr-label" htmlFor="password">IJAMBO BANGA</label>
-                <a href="#" className="umr-login__link">Wibagiwe ijambo banga</a>
+                <a href="/password-reset" className="umr-login__link">Wibagiwe ijambo banga</a>
               </div>
               <div className="umr-field">
                 <span className="umr-field__icon"><LockIcon /></span>

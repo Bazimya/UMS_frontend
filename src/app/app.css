@@ -66,3 +66,4 @@
 }
 .ums-alert-ok { background:#ecfdf3; border-color:#abefc6; color:#067647; }
 .ums-narrow { max-width:420px; }
+.ums-code { font: 700 28px/1.3 ui-monospace, Consolas, monospace; letter-spacing: 3px; margin: 6px 0; }

@@ -14,6 +14,7 @@ import HandoverDetail from './pages/HandoverDetail.jsx';
 import MyLeaders from './pages/MyLeaders.jsx';
 import Duplicates from './pages/Duplicates.jsx';
 import ChangePassword from './pages/ChangePassword.jsx';
+import PasswordResets from './pages/PasswordResets.jsx';
 
 const LEGACY_HOME = { Family: '/', Admin: '/Umudugudu', Isibo: '/Isibo', Akagari: '/Akagari', Imibereho: '/Imibereho',
   Iterambere: '/Iterambere', Umutekano: '/Umutekano' };
@@ -22,7 +23,7 @@ const ROUTES = [
   ['/app', Dashboard], ['/app/residents', Residents], ['/app/households/new', RegisterHousehold],
   ['/app/households/:id', Household], ['/app/leaders', Leaders], ['/app/leaders/appoint', Appoint],
   ['/app/handovers', Handovers], ['/app/handovers/:id', HandoverDetail], ['/app/my-leaders', MyLeaders],
-  ['/app/duplicates', Duplicates], ['/app/password', ChangePassword],
+  ['/app/duplicates', Duplicates], ['/app/password', ChangePassword], ['/app/password-resets', PasswordResets],
 ];
 
 export default function App() {
@@ -34,7 +35,7 @@ export default function App() {
   const user = me.data;
   const nav = user.isStaff
     ? [['/app', 'nav_dashboard'], ['/app/residents', 'nav_residents'], ['/app/leaders', 'nav_leaders'],
-      ['/app/handovers', 'nav_handovers'], ['/app/duplicates', 'nav_duplicates'], ['/app/my-leaders', 'nav_my_leaders']]
+      ['/app/handovers', 'nav_handovers'], ['/app/duplicates', 'nav_duplicates'], ['/app/password-resets', 'nav_resets'], ['/app/my-leaders', 'nav_my_leaders']]
     : [['/app/my-leaders', 'nav_my_leaders']];
   let page = null;
   for (const [pattern, Comp] of ROUTES) {

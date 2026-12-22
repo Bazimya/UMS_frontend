@@ -47,6 +47,11 @@ async function boot() {
   const notFound = () => render(<CiErrorPage heading="404 Page Not Found" message="The page you requested was not found." title="404 Page Not Found" />);
 
   const { pathname, search } = window.location;
+  // forgot password (public, linked from the login page)
+  if (pathname === '/password-reset') {
+    const { default: PasswordReset } = await import('./app/public/PasswordReset.jsx');
+    return render(<PasswordReset />);
+  }
   // upgraded pages (hand-written React, JSON API /api/v1)
   if (pathname === '/app' || pathname.startsWith('/app/')) {
     const { default: App } = await import('./app/App.jsx');
