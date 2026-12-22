@@ -3,8 +3,6 @@ import { useT } from '../i18n.js';
 import { api, qs } from '../api.js';
 import { useApi, useForm, Card, Table, Badge, ErrorBox, Loading, Link, Field, query } from '../ui.jsx';
 
-const LINE = ['Admin', 'Akagari', 'Sector', 'District', 'SystemAdmin'];
-
 function Decide({ a, me, onDone }) {
   const t = useT();
   const [mode, setMode] = useState(null);
@@ -38,7 +36,7 @@ export default function Leaders({ me }) {
   const t = useT();
   const filter = query().filter || '';
   const list = useApi('/leadership' + qs({ status: filter === 'pending' ? 'pending' : undefined, unverified: filter === 'unverified' ? 'true' : undefined }), [filter]);
-  const line = LINE.includes(me.role);
+  const line = Boolean(me.can_lead);   // decided by the server (two-person rule, OD-03)
   return (
     <Card title={t('nav_leaders')} actions={line && <Link to="/app/leaders/appoint" className="ums-btn">{t('appoint')}</Link>}>
       <div className="ums-tabs">
