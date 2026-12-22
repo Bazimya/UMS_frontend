@@ -34,6 +34,9 @@ const rw = {
   duplicates_intro: 'Indangamuntu imwe yanditswe ku bantu barenze umwe. Nta kintu gihuzwa mu buryo bwikora: suzuma ufate icyemezo.',
   decision: 'Icyemezo', different_people: 'Ni abantu batandukanye', same_person: 'Ni umuntu umwe', data_error: 'Ni ikosa mu kwandika',
   forbidden: 'Ntabwo wemerewe iki gikorwa.',
+  change_password: 'Hindura ijambo ry\'ibanga', pw_intro: 'Andika ijambo ry\'ibanga usanzwe ukoresha, hanyuma irishya kabiri.',
+  pw_current: 'Ijambo ry\'ibanga usanzwe ukoresha', pw_new: 'Ijambo ry\'ibanga rishya', pw_confirm: 'Ongera wandike irishya',
+  pw_rule: 'Nibura inyuguti 8', pw_changed: 'Ijambo ry\'ibanga ryahinduwe. Rizakoreshwa ubutaha winjira.',
 };
 const en = {
   app: 'UMS', legacy: 'Classic pages', logout: 'Log out', loading: 'Loading...', save: 'Save', cancel: 'Cancel',
@@ -67,6 +70,9 @@ const en = {
   duplicates_intro: 'The same national ID is recorded for more than one resident. Nothing is merged automatically: review and decide.',
   decision: 'Decision', different_people: 'Different people', same_person: 'Same person', data_error: 'Data entry error',
   forbidden: 'You are not allowed to do this.',
+  change_password: 'Change password', pw_intro: 'Enter your current password, then the new one twice.',
+  pw_current: 'Current password', pw_new: 'New password', pw_confirm: 'Repeat the new password',
+  pw_rule: 'At least 8 characters', pw_changed: 'Your password has been changed. Use it the next time you log in.',
 };
 const DICTS = { rw, en };
 

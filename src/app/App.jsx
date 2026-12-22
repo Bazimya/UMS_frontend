@@ -13,6 +13,7 @@ import Handovers from './pages/Handovers.jsx';
 import HandoverDetail from './pages/HandoverDetail.jsx';
 import MyLeaders from './pages/MyLeaders.jsx';
 import Duplicates from './pages/Duplicates.jsx';
+import ChangePassword from './pages/ChangePassword.jsx';
 
 const LEGACY_HOME = { Family: '/', Admin: '/Umudugudu', Isibo: '/Isibo', Akagari: '/Akagari', Imibereho: '/Imibereho',
   Iterambere: '/Iterambere', Umutekano: '/Umutekano' };
@@ -21,7 +22,7 @@ const ROUTES = [
   ['/app', Dashboard], ['/app/residents', Residents], ['/app/households/new', RegisterHousehold],
   ['/app/households/:id', Household], ['/app/leaders', Leaders], ['/app/leaders/appoint', Appoint],
   ['/app/handovers', Handovers], ['/app/handovers/:id', HandoverDetail], ['/app/my-leaders', MyLeaders],
-  ['/app/duplicates', Duplicates],
+  ['/app/duplicates', Duplicates], ['/app/password', ChangePassword],
 ];
 
 export default function App() {
@@ -50,6 +51,7 @@ export default function App() {
         <span className="ums-spacer" />
         <button type="button" className="ums-link" onClick={() => setLang(getLang() === 'rw' ? 'en' : 'rw')}>{getLang() === 'rw' ? 'English' : 'Kinyarwanda'}</button>
         {LEGACY_HOME[user.role] && <a className="ums-link" href={LEGACY_HOME[user.role]}>{t('legacy')}</a>}
+        <Link to="/app/password" className="ums-link">{t('change_password')}</Link>
         <a className="ums-link" href="/Logout">{t('logout')}</a>
       </header>
       <nav className="ums-nav">

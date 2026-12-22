@@ -64,3 +64,5 @@
   .ums-table td { display:flex; justify-content:space-between; gap:12px; border:none; padding:3px 0; }
   .ums-table td::before { content:attr(data-label); color:var(--muted); font-size:13px; }
 }
+.ums-alert-ok { background:#ecfdf3; border-color:#abefc6; color:#067647; }
+.ums-narrow { max-width:420px; }
