@@ -4,6 +4,8 @@ import { routes, missingViews } from './routes.generated.js';
 import CiErrorPage from './CiErrorPage.jsx';
 import { runPageScripts, takeStashedResult, apiPathFor } from './runtime/php.jsx';
 
+const THEMED_CONTROLLERS = new Set(['isibo', 'family', 'home']);
+
 const manual = import.meta.glob('./views-manual/**/*.jsx');
 const generated = import.meta.glob('./views/**/*.jsx');
 
@@ -71,6 +73,12 @@ async function boot() {
 
   const bad = target.route.views.find((v) => missingViews.includes(v));
   if (bad) return render(<CiErrorPage heading="An Error Was Encountered" message={`Unable to load the requested file: ${bad}.php`} />);
+
+  // UMURYANGO theme: only for the Isibo pages and the Family pages ("home" is the Family dashboard at "/")
+  if (THEMED_CONTROLLERS.has(target.controller)) {
+    await import('./theme/umuryango.css');
+    document.documentElement.classList.add('ums-theme');
+  }
 
   const comps = await Promise.all(target.route.views.map(loadView));
   const get = Object.fromEntries(new URLSearchParams(search));
