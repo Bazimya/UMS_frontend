@@ -36,6 +36,8 @@ async function boot() {
   const notFound = () => render(<CiErrorPage heading="404 Page Not Found" message="The page you requested was not found." title="404 Page Not Found" />);
 
   const { pathname, search } = window.location;
+  // /admin/* is the hand-written Admin application (src/admin); every other URL keeps using the CodeIgniter-style routing below
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) { (await import('./admin/index.jsx')).mountAdmin(); return undefined; }
   const target = resolve(pathname);
   if (!target) return notFound();
 
