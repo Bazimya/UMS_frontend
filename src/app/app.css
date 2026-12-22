@@ -1,0 +1,66 @@
+/* New UMS pages. Scoped under .ums so the legacy (Bootstrap) pages are unaffected. */
+.ums { --ink:#1d2433; --muted:#667085; --line:#e4e7ec; --bg:#f6f7f9; --brand:#1f5fbf; --ok:#147a3d; --warn:#9a6700; --bad:#b42318;
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); min-height: 100vh; }
+.ums *, .ums *::before, .ums *::after { box-sizing: border-box; }
+.ums-top { display:flex; align-items:center; gap:16px; padding:10px 20px; background:#fff; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+.ums-brand { font-weight:700; color:var(--brand); text-decoration:none; font-size:18px; }
+.ums-who { color:var(--muted); font-size:14px; }
+.ums-spacer { flex:1; }
+.ums-nav { display:flex; gap:4px; padding:0 20px; background:#fff; border-bottom:1px solid var(--line); overflow-x:auto; }
+.ums-nav a { padding:10px 12px; color:var(--muted); text-decoration:none; border-bottom:2px solid transparent; white-space:nowrap; }
+.ums-nav a.active, .ums-nav a:hover { color:var(--ink); border-bottom-color:var(--brand); }
+.ums-main { max-width:1200px; margin:0 auto; padding:20px; display:flex; flex-direction:column; gap:16px; }
+.ums-card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px 20px; }
+.ums-card-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+.ums-card h2 { font-size:18px; margin:0; }
+.ums-card h3 { font-size:15px; margin:16px 0 8px; }
+.ums-muted { color:var(--muted); }
+.ums-path { font-weight:500; margin:0 0 4px; }
+.ums-kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; }
+.ums-kpi { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 16px; text-decoration:none; color:var(--ink); display:flex; flex-direction:column; }
+.ums-kpi-value { font-size:28px; font-weight:700; }
+.ums-kpi.warn .ums-kpi-value { color:var(--warn); }
+.ums-btn { display:inline-block; background:var(--brand); color:#fff; border:1px solid var(--brand); border-radius:6px; padding:7px 14px; font:inherit; cursor:pointer; text-decoration:none; }
+.ums-btn:disabled { opacity:.5; cursor:not-allowed; }
+.ums-btn-light { background:#fff; color:var(--brand); }
+.ums-btn-small { padding:3px 10px; font-size:13px; }
+.ums-link { background:none; border:none; color:var(--brand); cursor:pointer; font:inherit; padding:0; text-decoration:none; }
+.ums-link:hover { text-decoration:underline; }
+.ums-alert { background:#eef4ff; border:1px solid #c7d7fe; border-radius:6px; padding:8px 12px; margin:0 0 12px; }
+.ums-alert-error { background:#fef3f2; border-color:#fecdca; color:var(--bad); }
+.ums-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:4px 16px; }
+.ums-field { display:flex; flex-direction:column; margin-bottom:10px; }
+.ums-field label { font-size:13px; font-weight:600; margin-bottom:3px; }
+.ums-field input, .ums-field select, .ums-field textarea, .ums-searchbar input, .ums-rowedit input {
+  font:inherit; padding:7px 9px; border:1px solid #d0d5dd; border-radius:6px; background:#fff; color:inherit; width:100%; }
+.ums-field.has-error input, .ums-field.has-error select, .ums-field.has-error textarea { border-color:var(--bad); }
+.ums-field-error { color:var(--bad); font-size:13px; }
+.ums-hint { color:var(--muted); font-size:13px; }
+.ums-actions { display:flex; gap:8px; margin-top:8px; }
+.ums-inline { display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap; }
+.ums-inline .ums-field { margin-bottom:0; min-width:160px; }
+.ums-row-actions { display:inline-flex; gap:6px; flex-wrap:wrap; }
+.ums-searchbar { display:flex; gap:8px; margin-bottom:12px; }
+.ums-table-wrap { overflow-x:auto; }
+.ums-table { width:100%; border-collapse:collapse; }
+.ums-table th, .ums-table td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+.ums-table th { font-size:13px; color:var(--muted); font-weight:600; }
+.ums-badge { display:inline-block; border-radius:999px; padding:1px 9px; font-size:12px; font-weight:600; }
+.ums-badge-ok { background:#e7f6ec; color:var(--ok); } .ums-badge-warn { background:#fff4d6; color:var(--warn); }
+.ums-badge-bad { background:#fee4e2; color:var(--bad); } .ums-badge-muted { background:#f2f4f7; color:var(--muted); }
+.ums-pager { display:flex; gap:8px; align-items:center; justify-content:flex-end; margin-top:10px; }
+.ums-tabs { display:flex; gap:12px; margin-bottom:12px; }
+.ums-tabs a { color:var(--muted); text-decoration:none; } .ums-tabs a.active { color:var(--ink); font-weight:600; }
+.ums-dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 16px; margin:0; } .ums-dl dt { color:var(--muted); }
+.ums-unitpicker { border:1px solid var(--line); border-radius:6px; padding:8px 12px; margin-bottom:10px; }
+.ums-unitlist { list-style:none; margin:6px 0 0; padding:0; max-height:260px; overflow:auto; }
+.ums-unitlist li { display:flex; justify-content:space-between; padding:3px 0; }
+.ums-rows { display:flex; flex-direction:column; gap:6px; margin-bottom:10px; }
+.ums-rowedit { display:flex; gap:8px; align-items:center; }
+.ums-legacy-link { position:fixed; right:16px; bottom:16px; z-index:9999; background:#1f5fbf; color:#fff !important; padding:8px 14px;
+  border-radius:999px; font:600 14px system-ui, sans-serif; text-decoration:none; box-shadow:0 2px 8px rgba(0,0,0,.2); }
+@media (max-width: 640px) {
+  .ums-table thead { display:none; } .ums-table tr { display:block; border-bottom:1px solid var(--line); padding:6px 0; }
+  .ums-table td { display:flex; justify-content:space-between; gap:12px; border:none; padding:3px 0; }
+  .ums-table td::before { content:attr(data-label); color:var(--muted); font-size:13px; }
+}

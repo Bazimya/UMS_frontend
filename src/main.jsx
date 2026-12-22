@@ -22,12 +22,21 @@ function resolve(pathname) {
   return route ? { controller, method, route } : null;
 }
 
+/** link from the legacy pages to the upgraded pages (/app); styled inline because app.css loads only under /app */
+const LINK_STYLE = { position: 'fixed', right: 16, bottom: 16, zIndex: 9999, background: '#1f5fbf', color: '#fff', padding: '8px 14px',
+  borderRadius: 999, font: '600 14px system-ui, sans-serif', textDecoration: 'none', boxShadow: '0 2px 8px rgba(0,0,0,.2)' };
+function UpgradeLink({ session }) {
+  if (!session || session.userid == null) return null;
+  const family = session.leader_id != null;
+  return <a href={family ? '/app/my-leaders' : '/app'} style={LINK_STYLE}>{family ? 'Abayobozi banjye' : 'UMS+'}</a>;
+}
+
 function Page({ views, comps, data, session, get }) {
   useLayoutEffect(() => { runPageScripts(); }, []);
   // header -> sidebar -> page -> footer: elements left open by a view (e.g. the main container <div>) enclose the next views
   let el = null;
   for (let i = comps.length - 1; i >= 0; i--) { const V = comps[i]; el = <V key={views[i]} $d={data} $s={session} $get={get}>{el}</V>; }
-  return el;
+  return <>{el}<UpgradeLink session={session} /></>;
 }
 
 async function boot() {
@@ -36,6 +45,11 @@ async function boot() {
   const notFound = () => render(<CiErrorPage heading="404 Page Not Found" message="The page you requested was not found." title="404 Page Not Found" />);
 
   const { pathname, search } = window.location;
+  // upgraded pages (hand-written React, JSON API /api/v1)
+  if (pathname === '/app' || pathname.startsWith('/app/')) {
+    const { default: App } = await import('./app/App.jsx');
+    return render(<App />);
+  }
   const target = resolve(pathname);
   if (!target) return notFound();
 
