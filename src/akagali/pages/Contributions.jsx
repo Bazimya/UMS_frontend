@@ -21,7 +21,7 @@ export default function Contributions() {
             <Select label="Umudugudu" value={village} onChange={setVillage} placeholder="All Umudugudu" options={structure.villages.map((v) => ({ value: v.code, label: v.name }))} />
             <Select label="Year" value={year || d.year} onChange={setYear} options={d.years.map((y) => ({ value: y, label: String(y) }))} />
           </div>
-          <div className="adm-grid c4">
+          <div className="adm-grid stats">
             <StatCard label="Igiceri" value={d.totals_households_paid.igiceri} sub="households paid" /><StatCard label="Isuku" value={d.totals_households_paid.isuku} sub="households paid" />
             <StatCard label="Umutekano" value={d.totals_households_paid.umutekano} sub="households paid" /><StatCard label="Collected through the platform" value={money(d.collected_rwf)} sub="successful payments" />
           </div>

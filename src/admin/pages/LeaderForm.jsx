@@ -5,13 +5,15 @@ import { useRouter, useSubmit, useToast } from '../lib/hooks.jsx';
 import { generatePassword, reasonError } from '../lib/format.js';
 import { Alert, Button, Card, LinkButton, PageHeader, TextArea, TextField } from '../components/ui.jsx';
 import { detailPath } from './Leaders.jsx';
+import { AkagaliSelect, IsiboSelect } from '../components/UnitSelect.jsx';
 
-/** Shared by Akagali and Isibo leader creation. Jurisdiction codes are sent as typed; the server checks they exist and derives the Akagali itself. */
+/** Shared by Akagali and Isibo leader creation. The unit is picked by name; its code is what is sent, and the server checks it and derives the Akagali itself. */
 export default function LeaderForm({ route }) {
   const isAkagali = route.kind === 'AKAGALI_LEADER';
   const { navigate } = useRouter();
   const toast = useToast();
   const [v, setV] = useState({ first_name: '', last_name: '', username: '', password: '', phone: '', email: '', national_id: '', code: '', reason: '' });
+  const [akagaliFilter, setAkagaliFilter] = useState('');   // Isibo form only: narrows the Isibo list, not sent
   const [errors, setErrors] = useState({});
   const [fail, setFail] = useState(null);
   const [showPw, setShowPw] = useState(false);
@@ -21,7 +23,7 @@ export default function LeaderForm({ route }) {
     setFail(null);
     const local = {};
     const r = reasonError(v.reason); if (r) local.reason = r;
-    if (v.code === '' || !/^\d+$/.test(v.code)) local[codeField] = `Enter the ${isAkagali ? 'Akagali' : 'Isibo'} code (a number)`;
+    if (v.code === '' || !/^\d+$/.test(v.code)) local[codeField] = `Select the ${isAkagali ? 'Akagali' : 'Isibo'}`;
     setErrors(local);
     if (Object.keys(local).length) return;
     const body = { role: route.kind, first_name: v.first_name, last_name: v.last_name, username: v.username, password: v.password, phone: v.phone, reason: v.reason, [codeField]: Number(v.code) };
@@ -46,8 +48,13 @@ export default function LeaderForm({ route }) {
             <TextField label="Phone" value={v.phone} onChange={set('phone')} error={errors.phone} required hint="Digits, optional leading +" />
             <TextField label="Email" type="email" value={v.email} onChange={set('email')} error={errors.email} />
             <TextField label="National ID" value={v.national_id} onChange={(x) => set('national_id')(onlyNationalId(x))} error={errors.national_id} hint="16 digits (optional). Stored securely and shown masked." {...nationalIdProps} />
-            <TextField label={isAkagali ? 'Akagali code' : 'Isibo code'} type="number" value={v.code} onChange={set('code')} error={errors[codeField]} required
-              hint={isAkagali ? 'The leader will supervise this Akagali.' : 'The Akagali is derived from the Isibo by the server.'} />
+            {isAkagali
+              ? <AkagaliSelect label="Akagali" required value={v.code} onChange={set('code')} error={errors[codeField]} hint="The leader will supervise this Akagali." />
+              : (
+                <>
+                  <AkagaliSelect label="Akagali" placeholder="All Akagali" value={akagaliFilter} onChange={(val) => { setAkagaliFilter(val); set('code')(''); }} hint="Choose the Akagali first to shorten the Isibo list." />
+                  <IsiboSelect label="Isibo" required akagali={akagaliFilter} value={v.code} onChange={set('code')} error={errors[codeField]} hint="The Akagali is derived from the Isibo by the server." />
+                </>)}
             <TextField label="Username" value={v.username} onChange={set('username')} error={errors.username} required autoComplete="off" />
             <TextField label="Initial password" type={showPw ? 'text' : 'password'} value={v.password} onChange={set('password')} error={errors.password} required autoComplete="new-password"
               hint="At least 10 characters with a letter and a digit. Share it securely; the leader should change it." />

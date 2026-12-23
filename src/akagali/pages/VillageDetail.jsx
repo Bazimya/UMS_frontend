@@ -13,7 +13,7 @@ export default function VillageDetail({ params }) {
       <>
         <PageHeader title={v.name} subtitle={`Umudugudu in ${v.akagali.name}`} actions={<><LinkButton variant="secondary" to="/akagali/umudugudu">All Umudugudu</LinkButton>
           <LinkButton to={`/akagali/residents?village=${v.village_code}`}>Residents & households</LinkButton></>} />
-        <div className="adm-grid c4">
+        <div className="adm-grid stats">
           <StatCard label="Isibo" value={v.isibo} /><StatCard label="Households" value={v.households} /><StatCard label="Residents" value={v.residents} sub={v.id_coverage === null ? undefined : `${v.id_coverage}% with National ID`} /><StatCard label="Umuganda records" value={v.umuganda_records} />
         </div>
         <div className="adm-grid c2" style={{ marginTop: 16 }}>

@@ -15,7 +15,7 @@ export default function Activities() {
       <div className="akg-filters no-print"><Select label="Umudugudu" value={village} onChange={setVillage} placeholder="All Umudugudu" options={structure.villages.map((v) => ({ value: v.code, label: v.name }))} /></div>
       <Async state={state}>{(d) => (
         <>
-          <div className="adm-grid c3"><StatCard label="Umuganda records" value={d.totals.umuganda_records} /><StatCard label="Participants" value={d.totals.participants} /><StatCard label="Announcements" value={d.announcements.length} /></div>
+          <div className="adm-grid stats"><StatCard label="Umuganda records" value={d.totals.umuganda_records} /><StatCard label="Participants" value={d.totals.participants} /><StatCard label="Announcements" value={d.announcements.length} /></div>
           <div style={{ marginTop: 16 }}><Tabs value={tab} onChange={setTab} tabs={[{ key: 'umuganda', label: 'Umuganda' }, { key: 'announcements', label: 'Announcements' }]} /></div>
           <Card flush>
             {tab === 'umuganda' ? (

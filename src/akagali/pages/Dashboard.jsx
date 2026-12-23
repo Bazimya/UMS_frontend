@@ -19,7 +19,7 @@ export default function Dashboard() {
       </div>
       <Async state={state}>{(d) => (
         <>
-          <div className="adm-grid c4">
+          <div className="adm-grid stats">
             <StatCard label="Umudugudu" value={d.totals.umudugudu} sub={`${d.totals.isibo} Isibo`} to="/akagali/umudugudu" />
             <StatCard label="Umudugudu Leaders" value={d.totals.leaders} sub={d.registration.leaders_unverified ? `${d.registration.leaders_unverified} awaiting verification` : 'all verified'} to="/akagali/komite" />
             <StatCard label="Households" value={d.totals.households} to="/akagali/residents" />
