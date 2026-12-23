@@ -7,9 +7,9 @@ import { NAV as ADMIN_NAV } from '../admin/lib/permissions.js';
 
 test('the sidebar uses the terms supplied in Translations.md, word for word', () => {
   const rw = (label) => translate('rw', label);
-  const akagali = { 'Residents & Households': 'Imiryango', 'Community Activities': 'Ibikorwa bya societte', Contributions: 'Umusanzu', Infrastructure: 'Ibikorwa remezo',
+  const akagali = { 'Residents & Households': 'Imiryango', 'Community Activities': 'Ibikorwa bya societe', Contributions: 'Umusanzu', Infrastructure: 'Ibikorwa remezo',
     Relocations: 'Kwimuka', Reports: 'Raporo', Notifications: 'Kumenyesha', Profile: 'Profile', Settings: 'Settings' };
-  const admin = { 'Akagali Leaders': "Abayobozi b'utugali", 'Isibo Leaders': "Abayobozi b'amasibo", 'Approval Requests': 'Gusaba kwemererwa', 'Checking Team': 'Kureba Team',
+  const admin = { 'Akagali Leaders': "Abayobozi b'utugari", 'Isibo Leaders': "Abayobozi b'amasibo", 'Approval Requests': 'Gusaba kwemererwa', 'Checking Team': 'Kureba Team',
     'Election Management': "Imicungire y'amatora", 'Election Review': "Isuzuma ry'amatora", 'Incidents & Investigations': "Ibyabaye n'iperereza", Reports: 'Raporo',
     'Audit Logs': "Inyandiko z'igenzura", Settings: 'Settings', 'My Profile': 'Profile yange' };
   for (const [en, want] of Object.entries({ ...akagali, ...admin })) assert.equal(rw(en), want, en);
