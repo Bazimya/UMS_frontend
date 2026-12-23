@@ -4,6 +4,7 @@ import { useAsync, useSubmit, useToast } from '../../admin/lib/hooks.jsx';
 import { formatDate } from '../../admin/lib/format.js';
 import { Alert, Async, Badge, Button, Card, Modal, PageHeader, Select, Table, TextArea, TextField } from '../../admin/components/ui.jsx';
 import { usePortal } from '../portal.js';
+import { nationalIdProps, onlyNationalId } from '../../lib/nationalId.js';
 import { positionLabel } from '../lib/routes.js';
 
 const EMPTY = { village_code: '', firstname: '', lastname: '', nid: '', phone: '', username: '' };
@@ -28,7 +29,7 @@ function AddLeader({ initialVillage, villages, onClose, onDone }) {
         <Select label="Umudugudu" required value={v.village_code} onChange={set('village_code')} error={errors.village_code} placeholder="Select an Umudugudu" options={villages.map((x) => ({ value: x.code, label: x.name }))} />
         <TextField label="First name" required value={v.firstname} onChange={set('firstname')} error={errors.firstname} />
         <TextField label="Last name" required value={v.lastname} onChange={set('lastname')} error={errors.lastname} />
-        <TextField label="National ID" required value={v.nid} onChange={set('nid')} error={errors.nid} inputMode="numeric" maxLength={16} hint="16 digits" />
+        <TextField label="National ID" required value={v.nid} onChange={(x) => set('nid')(onlyNationalId(x))} error={errors.nid} {...nationalIdProps} hint="16 digits, numbers only" />
         <TextField label="Phone" required value={v.phone} onChange={set('phone')} error={errors.phone} inputMode="tel" />
         <TextField label="Username" required value={v.username} onChange={set('username')} error={errors.username} autoComplete="off" hint="The name the leader signs in with" />
         <p className="akg-note">You do not set a password. You receive a one-time activation code to hand to the new leader in person; they choose their own password.</p>

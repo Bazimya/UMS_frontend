@@ -1,4 +1,5 @@
 import React, { useLayoutEffect } from 'react';
+import { guardLegacyNationalIds } from './lib/nationalId.js';
 import { createRoot } from 'react-dom/client';
 import { routes, missingViews } from './routes.generated.js';
 import CiErrorPage from './CiErrorPage.jsx';
@@ -65,6 +66,7 @@ async function boot() {
     const { default: App } = await import('./app/App.jsx');
     return render(<App />);
   }
+  guardLegacyNationalIds();   // National ID inputs of the generated pages accept 16 digits only
   const target = resolve(pathname);
   if (!target) return notFound();
 
