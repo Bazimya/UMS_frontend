@@ -5,7 +5,6 @@ import { api, setUnauthorizedHandler } from './lib/api.js';
 import { AuthCtx, Link, RouterProvider, ToastProvider, useRouter } from './lib/hooks.jsx';
 import { landingPath, visibleNav, ROLE_LABEL } from './lib/permissions.js';
 import { Button, ErrorState, Icon, Loading, Alert, Empty } from './components/ui.jsx';
-import Login from './pages/Login.jsx';
 
 const pages = {
   dashboard: lazy(() => import('./pages/Dashboard.jsx')),
@@ -65,6 +64,8 @@ function Shell({ me, onLogout }) {
     </div>);
 }
 
+const LOGIN_URL = '/Login';
+
 function Gate() {
   const { match, navigate, pathname } = useRouter();
   const [state, setState] = useState({ status: 'loading', me: null, expired: false, error: null });
@@ -76,7 +77,8 @@ function Gate() {
   useEffect(() => { load(); }, [load]);
   useEffect(() => { setUnauthorizedHandler(() => setState({ status: 'out', me: null, expired: true, error: null })); return () => setUnauthorizedHandler(null); }, []);
   useEffect(() => {
-    if (state.status === 'out' && pathname !== '/admin/login') navigate(`/admin/login${pathname !== '/admin' ? `?next=${encodeURIComponent(pathname)}` : ''}`, { replace: true });
+    // one sign-in form for everybody: the main login page (/Login) also signs in the administration accounts
+    if (state.status === 'out') window.location.replace(LOGIN_URL);
     if (state.status === 'in' && (pathname === '/admin/login' || (match && match.route.key === 'dashboard' && !visibleNav(state.me).some((n) => n.key === 'dashboard')))) {
       navigate(landingPath(state.me), { replace: true });
     }
@@ -84,9 +86,7 @@ function Gate() {
 
   if (state.status === 'loading') return <div className="adm"><Loading label="Loading…" /></div>;
   if (state.status === 'error') return <div className="adm"><div className="adm-content"><ErrorState error={state.error} onRetry={load} /></div></div>;
-  if (state.status === 'out') {
-    return <Login expired={state.expired} onSignedIn={(me) => { const next = new URLSearchParams(window.location.search).get('next'); setState({ status: 'in', me, expired: false, error: null }); navigate(next && next.startsWith('/admin') ? next : landingPath(me), { replace: true }); }} />;
-  }
+  if (state.status === 'out') return <div className="adm"><Loading label="Redirecting to the sign-in page…" /></div>;
   const logout = async () => { try { await api.post('/auth/logout'); } catch (_) { /* session may already be gone */ } setState({ status: 'out', me: null, expired: false, error: null }); };
   return (
     <AuthCtx.Provider value={{ me: state.me, refresh: load }}>
