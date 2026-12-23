@@ -1,0 +1,10 @@
+/* Akagali Leader portal: reuses the administration stylesheet (same Cork-style design language as the Umudugudu portal). */
+.adm .akg-brand-sub { display:block; font-size:11px; font-weight:500; opacity:.7; letter-spacing:.3px; }
+.adm .akg-badge { margin-left:auto; background:var(--danger,#e7515a); color:#fff; border-radius:999px; font-size:11px; font-weight:700; padding:1px 7px; }
+.adm .akg-code { font:700 28px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:3px; padding:14px 18px; border:2px dashed var(--primary); border-radius:8px; text-align:center; user-select:all; margin:12px 0; }
+.adm .akg-filters { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; margin-bottom:16px; }
+.adm .akg-filters .adm-field { margin:0; min-width:180px; }
+.adm .akg-note { border-left:3px solid var(--primary); padding:8px 12px; background:var(--soft,#f1f2f3); border-radius:4px; font-size:13px; }
+.adm .akg-unread td { font-weight:600; }
+.adm .akg-vacant { color:var(--muted); font-style:italic; }
+@media print { .adm-sidebar, .adm-topbar, .no-print { display:none !important; } .adm-main { margin:0 !important; } }

@@ -3,7 +3,8 @@ import { api } from '../lib/api.js';
 import { Link, useAsync, useAuth } from '../lib/hooks.jsx';
 import { can } from '../lib/permissions.js';
 import { formatDate, fullName } from '../lib/format.js';
-import { Async, Card, LinkButton, PageHeader, Pagination, Select, StatusBadge, Table, TextField } from '../components/ui.jsx';
+import { Async, Button, Card, LinkButton, PageHeader, Pagination, Select, StatusBadge, Table, TextField } from '../components/ui.jsx';
+import { AkagaliSelect, IsiboSelect } from '../components/UnitSelect.jsx';
 
 export const detailPath = (role, id) => `/admin/${role === 'AKAGALI_LEADER' ? 'akagali' : 'isibo'}-leaders/${id}`;
 
@@ -21,15 +22,15 @@ export default function Leaders({ route }) {
     <>
       <PageHeader title={isAkagali ? 'Akagali Leaders' : 'Isibo Leaders'}
         subtitle={isAkagali ? 'Leaders supervising an Akagali and its Isibo units' : 'Leaders managing a single Isibo'}
-        actions={can(me, 'leader.create') && <LinkButton to={`/admin/${isAkagali ? 'akagali' : 'isibo'}-leaders/new`}>New {isAkagali ? 'Akagali' : 'Isibo'} Leader</LinkButton>} />
+        actions={can(me, 'leader.create') && <LinkButton to={`/admin/${isAkagali ? 'akagali' : 'isibo'}-leaders/new`}>{isAkagali ? 'New Akagali Leader' : 'New Isibo Leader'}</LinkButton>} />
       <Card flush>
         <form className="adm-filters" onSubmit={apply}>
           <TextField label="Search" value={filters.q} onChange={set('q')} placeholder="Name, username or phone" />
           <Select label="Status" value={filters.status} onChange={set('status')} placeholder="Any status"
             options={['ACTIVE', 'INACTIVE', 'SUSPENDED'].map((v) => ({ value: v, label: v[0] + v.slice(1).toLowerCase() }))} />
-          <TextField label="Akagali code" type="number" value={filters.akagali_code} onChange={set('akagali_code')} />
-          {!isAkagali && <TextField label="Isibo code" type="number" value={filters.isibo_code} onChange={set('isibo_code')} />}
-          <button className="adm-btn" type="submit">Filter</button>
+          <AkagaliSelect label="Akagali" placeholder="All Akagali" value={filters.akagali_code} onChange={(val) => setFilters((f) => ({ ...f, akagali_code: val, isibo_code: '' }))} />
+          {!isAkagali && <IsiboSelect label="Isibo" placeholder="All Isibo" akagali={filters.akagali_code} value={filters.isibo_code} onChange={set('isibo_code')} />}
+          <Button type="submit">Filter</Button>
         </form>
         <Async state={s}>
           {(r) => (

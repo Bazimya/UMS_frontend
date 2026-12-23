@@ -26,7 +26,7 @@ export default function AuditLogs() {
           <TextField label="Incident ID" type="number" value={f.incident_id} onChange={set('incident_id')} />
           <TextField label="From" type="datetime-local" value={f.from} onChange={set('from')} />
           <TextField label="To" type="datetime-local" value={f.to} onChange={set('to')} />
-          <button className="adm-btn" type="submit">Apply</button>
+          <Button type="submit">Apply</Button>
           <Button variant="secondary" onClick={() => { setF(EMPTY); setApplied(EMPTY); setPage(1); }}>Clear</Button>
         </form>
         <Async state={s}>

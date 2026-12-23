@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { nationalIdProps, onlyNationalId } from '../../lib/nationalId.js';
 import { api, errorMessage, fieldErrors } from '../lib/api.js';
 import { useAsync, useAuth, useRouter, useSubmit, useToast } from '../lib/hooks.jsx';
 import { can } from '../lib/permissions.js';
@@ -51,7 +52,7 @@ export default function StaffForm() {
             <TextField label="Last name" value={v.last_name} onChange={set('last_name')} error={errors.last_name} required />
             <TextField label="Phone" value={v.phone} onChange={set('phone')} error={errors.phone} required />
             <TextField label="Email" type="email" value={v.email} onChange={set('email')} error={errors.email} />
-            <TextField label="National ID" value={v.national_id} onChange={set('national_id')} error={errors.national_id} hint="16 digits (optional)" inputMode="numeric" />
+            <TextField label="National ID" value={v.national_id} onChange={(x) => set('national_id')(onlyNationalId(x))} error={errors.national_id} hint="16 digits (optional)" {...nationalIdProps} />
             <TextField label="Username" value={v.username} onChange={set('username')} error={errors.username} required autoComplete="off" />
             <TextField label="Initial password" type={showPw ? 'text' : 'password'} value={v.password} onChange={set('password')} error={errors.password} required autoComplete="new-password" hint="At least 10 characters with a letter and a digit." />
           </div>

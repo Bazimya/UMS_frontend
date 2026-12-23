@@ -57,6 +57,12 @@
 .adm-btn.secondary { background:transparent; color:var(--text); border-color:var(--border); } .adm-btn.secondary:hover { background:var(--soft); }
 .adm-btn.danger { background:var(--danger); } .adm-btn.success { background:var(--success); } .adm-btn.warning { background:var(--warning); }
 .adm-btn.sm { padding:4px 10px; font-size:12px; } .adm-btn { white-space:nowrap; } .adm-btn svg { width:16px; height:16px; flex:none; }
+/* The reset `.adm button { color:inherit }` is more specific than `.adm-btn`, which left filled buttons with dark text on blue. */
+.adm .adm-btn { color:#fff; font-weight:700; } .adm .adm-btn.secondary { color:var(--text); }
+.adm[data-theme='dark'] .adm-btn { background:var(--primary-d); } .adm[data-theme='dark'] .adm-btn:hover { background:#304aca; }
+.adm[data-theme='dark'] .adm-btn.secondary { background:transparent; } .adm[data-theme='dark'] .adm-btn.secondary:hover { background:var(--soft); }
+.adm[data-theme='dark'] .adm-btn.danger { background:var(--danger); } .adm[data-theme='dark'] .adm-btn.success { background:var(--success); } .adm[data-theme='dark'] .adm-btn.warning { background:var(--warning); }
+.adm .adm-btn.warning { color:#1b1b1b; }
 .adm-badge { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:700; white-space:nowrap; background:color-mix(in srgb,var(--c) 15%,transparent); color:var(--c); border:1px solid color-mix(in srgb,var(--c) 35%,transparent); }
 .adm-badge.success { --c:var(--success); } .adm-badge.danger { --c:var(--danger); } .adm-badge.warning { --c:var(--warning); }
 .adm-badge.info { --c:var(--info); } .adm-badge.primary { --c:var(--primary); } .adm-badge.secondary { --c:var(--muted); }

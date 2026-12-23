@@ -1,4 +1,5 @@
 import React, { useLayoutEffect } from 'react';
+import { guardLegacyNationalIds } from './lib/nationalId.js';
 import { createRoot } from 'react-dom/client';
 import { routes, missingViews } from './routes.generated.js';
 import CiErrorPage from './CiErrorPage.jsx';
@@ -30,7 +31,11 @@ const LINK_STYLE = { position: 'fixed', right: 16, bottom: 16, zIndex: 9999, bac
 function UpgradeLink({ session }) {
   if (!session || session.userid == null) return null;
   const family = session.leader_id != null;
-  return <a href={family ? '/app/my-leaders' : '/app'} style={LINK_STYLE}>{family ? 'Abayobozi banjye' : 'UMS+'}</a>;
+  return (
+    <>
+      {!family && <a href="/app/notifications" style={{ ...LINK_STYLE, bottom: 62, background: '#0e7c66' }}>Amakuru</a>}
+      <a href={family ? '/app/my-leaders' : '/app'} style={LINK_STYLE}>{family ? 'Abayobozi banjye' : 'UMS+'}</a>
+    </>);
 }
 
 function Page({ views, comps, data, session, get }) {
@@ -49,6 +54,8 @@ async function boot() {
   const { pathname, search } = window.location;
   // /admin/* is the hand-written Admin application (src/admin); every other URL keeps using the CodeIgniter-style routing below
   if (pathname === '/admin' || pathname.startsWith('/admin/')) { (await import('./admin/index.jsx')).mountAdmin(); return undefined; }
+  // /akagali/* is the hand-written Akagali Leader portal (src/akagali)
+  if (pathname === '/akagali' || pathname.startsWith('/akagali/')) { (await import('./akagali/index.jsx')).mountAkagali(); return undefined; }
   // forgot password (public, linked from the login page)
   if (pathname === '/password-reset') {
     const { default: PasswordReset } = await import('./app/public/PasswordReset.jsx');
@@ -59,6 +66,7 @@ async function boot() {
     const { default: App } = await import('./app/App.jsx');
     return render(<App />);
   }
+  guardLegacyNationalIds();   // National ID inputs of the generated pages accept 16 digits only
   const target = resolve(pathname);
   if (!target) return notFound();
 

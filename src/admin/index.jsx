@@ -4,8 +4,9 @@ import './admin.css';
 import { api, setUnauthorizedHandler } from './lib/api.js';
 import { AuthCtx, Link, RouterProvider, ToastProvider, useRouter } from './lib/hooks.jsx';
 import { landingPath, visibleNav, ROLE_LABEL } from './lib/permissions.js';
+import { useT } from '../lib/i18n.js';
+import LangToggle from '../lib/LangToggle.jsx';
 import { Button, ErrorState, Icon, Loading, Alert, Empty } from './components/ui.jsx';
-import Login from './pages/Login.jsx';
 
 const pages = {
   dashboard: lazy(() => import('./pages/Dashboard.jsx')),
@@ -22,6 +23,7 @@ const pages = {
 };
 
 function Shell({ me, onLogout }) {
+  const t = useT();
   const { match, pathname } = useRouter();
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState(() => localStorage.getItem('ums-admin-theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
@@ -34,28 +36,29 @@ function Shell({ me, onLogout }) {
   return (
     <div className="adm" data-theme={theme}>
       <div className="adm-shell">
-        <aside className={`adm-sidebar${open ? ' open' : ''}`} aria-label="Administration menu">
-          <div className="adm-brand"><span className="logo">U</span>UMS Admin</div>
+        <aside className={`adm-sidebar${open ? ' open' : ''}`} aria-label={t('Administration menu')}>
+          <div className="adm-brand"><span className="logo">U</span>{t('UMS Admin')}</div>
           <nav className="adm-nav">
             {nav.map((n) => (
-              <Link key={n.key} to={n.to} aria-current={match && match.route.nav === n.key ? 'page' : undefined}><Icon name={n.icon} />{n.label}</Link>))}
+              <Link key={n.key} to={n.to} aria-current={match && match.route.nav === n.key ? 'page' : undefined}><Icon name={n.icon} />{t(n.label)}</Link>))}
           </nav>
         </aside>
         <div className={`adm-scrim${open ? ' open' : ''}`} onClick={() => setOpen(false)} />
         <div className="adm-main">
           <header className="adm-topbar">
-            <button className="adm-btn secondary sm adm-burger" aria-label="Open menu" onClick={() => setOpen(true)}><Icon name="menu" /></button>
+            <button className="adm-btn secondary sm adm-burger" aria-label={t('Open menu')} onClick={() => setOpen(true)}><Icon name="menu" /></button>
             <span className="grow" />
-            <button className="adm-btn secondary sm" onClick={toggle} aria-label="Switch light/dark theme"><Icon name="moon" /></button>
+            <LangToggle />
+            <button className="adm-btn secondary sm" onClick={toggle} aria-label={t('Switch light/dark theme')}><Icon name="moon" /></button>
             <Link to="/admin/profile" style={{ textAlign: 'right', lineHeight: 1.2 }}>
-              <strong>{name}</strong><br /><span className="adm-muted adm-small">{me.roles.map((r) => ROLE_LABEL[r.role] || r.role).join(', ')}</span>
+              <strong>{name}</strong><br /><span className="adm-muted adm-small">{me.roles.map((r) => t(ROLE_LABEL[r.role] || r.role)).join(', ')}</span>
             </Link>
-            <Button variant="secondary" size="sm" onClick={onLogout}><Icon name="logout" /> Sign out</Button>
+            <Button variant="secondary" size="sm" onClick={onLogout}><Icon name="logout" /> {t('Sign out')}</Button>
           </header>
           <main className="adm-content">
-            {me.must_change_password && <Alert tone="warning">Your password was set by an administrator. Please <Link to="/admin/profile">change it</Link> now.</Alert>}
+            {me.must_change_password && <Alert tone="warning">{t('Your password was set by an administrator. Please')} <Link to="/admin/profile">{t('change it')}</Link> {t('now.')}</Alert>}
             <Suspense fallback={<Loading />}>
-              {!match ? <Empty title="Page not found">This administration page does not exist. <Link to={landingPath(me)}>Go to the start page</Link></Empty>
+              {!match ? <Empty title="Page not found">{t('This administration page does not exist.')} <Link to={landingPath(me)}>{t('Go to the start page')}</Link></Empty>
                 : !allowed ? <ErrorState error={{ status: 403, message: 'Your account has no access to this section.' }} />
                   : <Page key={pathname} route={match.route} params={match.params} />}
             </Suspense>
@@ -64,6 +67,8 @@ function Shell({ me, onLogout }) {
       </div>
     </div>);
 }
+
+const LOGIN_URL = '/Login';
 
 function Gate() {
   const { match, navigate, pathname } = useRouter();
@@ -76,7 +81,8 @@ function Gate() {
   useEffect(() => { load(); }, [load]);
   useEffect(() => { setUnauthorizedHandler(() => setState({ status: 'out', me: null, expired: true, error: null })); return () => setUnauthorizedHandler(null); }, []);
   useEffect(() => {
-    if (state.status === 'out' && pathname !== '/admin/login') navigate(`/admin/login${pathname !== '/admin' ? `?next=${encodeURIComponent(pathname)}` : ''}`, { replace: true });
+    // one sign-in form for everybody: the main login page (/Login) also signs in the administration accounts
+    if (state.status === 'out') window.location.replace(LOGIN_URL);
     if (state.status === 'in' && (pathname === '/admin/login' || (match && match.route.key === 'dashboard' && !visibleNav(state.me).some((n) => n.key === 'dashboard')))) {
       navigate(landingPath(state.me), { replace: true });
     }
@@ -84,9 +90,7 @@ function Gate() {
 
   if (state.status === 'loading') return <div className="adm"><Loading label="Loading…" /></div>;
   if (state.status === 'error') return <div className="adm"><div className="adm-content"><ErrorState error={state.error} onRetry={load} /></div></div>;
-  if (state.status === 'out') {
-    return <Login expired={state.expired} onSignedIn={(me) => { const next = new URLSearchParams(window.location.search).get('next'); setState({ status: 'in', me, expired: false, error: null }); navigate(next && next.startsWith('/admin') ? next : landingPath(me), { replace: true }); }} />;
-  }
+  if (state.status === 'out') return <div className="adm"><Loading label="Redirecting to the sign-in page…" /></div>;
   const logout = async () => { try { await api.post('/auth/logout'); } catch (_) { /* session may already be gone */ } setState({ status: 'out', me: null, expired: false, error: null }); };
   return (
     <AuthCtx.Provider value={{ me: state.me, refresh: load }}>

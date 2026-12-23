@@ -1,4 +1,5 @@
 // Shared building blocks of the new UMS pages: routing, data loading, forms, tables, badges, unit picker.
+import { nationalIdProps, onlyNationalId } from '../lib/nationalId.js';
 import React, { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { api, ApiError } from './api.js';
 import { useT } from './i18n.js';
@@ -72,7 +73,9 @@ export function Field({ label, name, form, type = 'text', options, hint, require
   const t = useT();
   const err = form.errors[name];
   const id = 'f_' + name;
-  const common = { id, name, value: form.values[name] ?? '', onChange: form.set(name), 'aria-invalid': Boolean(err), required, ...rest };
+  const isNid = name === 'nid';   // National ID: digits only, 16 at most
+  const onChange = isNid ? (e) => { e.target.value = onlyNationalId(e.target.value); form.set(name)(e); } : form.set(name);
+  const common = { id, name, value: form.values[name] ?? '', onChange, 'aria-invalid': Boolean(err), required, ...(isNid ? nationalIdProps : {}), ...rest };
   return (
     <div className={'ums-field' + (err ? ' has-error' : '')}>
       <label htmlFor={id}>{label}{required ? ' *' : ''}</label>
