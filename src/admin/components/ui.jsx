@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useSubmit } from '../lib/hooks.jsx';
 import { errorMessage, fieldErrors } from '../lib/api.js';
 import { REASON_MIN, reasonError, toneOf, statusLabel, linesToList } from '../lib/format.js';
+import { useT } from '../../lib/i18n.js';
 
 const ICONS = {
   home: 'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z', users: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
@@ -14,41 +15,48 @@ export const Icon = ({ name }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[name] || ICONS.list} /></svg>
 );
 
-export const Button = ({ variant = '', size = '', busy = false, children, ...rest }) => (
-  <button type="button" className={`adm-btn ${variant} ${size}`} disabled={busy || rest.disabled} {...rest}>{busy ? 'Please wait…' : children}</button>
-);
-export const LinkButton = ({ to, variant = '', size = '', children }) => <Link to={to} className={`adm-btn ${variant} ${size}`}>{children}</Link>;
-export const Badge = ({ tone = 'secondary', children }) => <span className={`adm-badge ${tone}`}>{children}</span>;
+// Text passed to these components is English; each one translates its own text through useT() (a no-op in English).
+export const Button = ({ variant = '', size = '', busy = false, children, ...rest }) => {
+  const t = useT();
+  return <button type="button" className={`adm-btn ${variant} ${size}`} disabled={busy || rest.disabled} {...rest}>{busy ? t('Please wait…') : t(children)}</button>;
+};
+export const LinkButton = ({ to, variant = '', size = '', children }) => { const t = useT(); return <Link to={to} className={`adm-btn ${variant} ${size}`}>{t(children)}</Link>; };
+export const Badge = ({ tone = 'secondary', children }) => { const t = useT(); return <span className={`adm-badge ${tone}`}>{t(children)}</span>; };
 export const StatusBadge = ({ kind, status }) => <Badge tone={toneOf(kind, status)}>{statusLabel(kind, status)}</Badge>;
 
-export const PageHeader = ({ title, subtitle, actions }) => (
-  <div className="adm-pagehead"><div><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</div>{actions && <div className="adm-row no-print">{actions}</div>}</div>
-);
-export const Card = ({ title, actions, flush, children }) => (
-  <section className="adm-card">
-    {(title || actions) && <header><h2>{title}</h2>{actions && <div className="adm-row">{actions}</div>}</header>}
-    <div className={`body${flush ? ' flush' : ''}`}>{children}</div>
-  </section>
-);
+export const PageHeader = ({ title, subtitle, actions }) => {
+  const t = useT();
+  return <div className="adm-pagehead"><div><h1>{t(title)}</h1>{subtitle && <p>{t(subtitle)}</p>}</div>{actions && <div className="adm-row no-print">{actions}</div>}</div>;
+};
+export const Card = ({ title, actions, flush, children }) => {
+  const t = useT();
+  return (
+    <section className="adm-card">
+      {(title || actions) && <header><h2>{t(title)}</h2>{actions && <div className="adm-row">{actions}</div>}</header>}
+      <div className={`body${flush ? ' flush' : ''}`}>{children}</div>
+    </section>);
+};
 export const StatCard = ({ label, value, sub, to, unavailable }) => {
+  const t = useT();
   const inner = (
     <div className={`adm-card adm-stat${unavailable ? ' unavailable' : ''}`}>
-      <span className="label">{label}</span>
-      <span className="value">{unavailable ? 'Not available' : value}</span>
-      {sub && <span className="sub">{sub}</span>}
+      <span className="label">{t(label)}</span>
+      <span className="value">{unavailable ? t('Not available') : value}</span>
+      {sub && <span className="sub">{t(sub)}</span>}
     </div>);
   return to ? <Link to={to} className="cover">{inner}</Link> : inner;
 };
 
-export const Loading = ({ label = 'Loading…' }) => <div className="adm-loading" role="status"><span className="adm-spin" />{label}</div>;
-export const Alert = ({ tone = 'info', children }) => <div className={`adm-alert ${tone}`} role={tone === 'danger' ? 'alert' : undefined}>{children}</div>;
-export const Empty = ({ title = 'Nothing to show', children }) => <div className="adm-empty"><strong>{title}</strong>{children}</div>;
+export const Loading = ({ label = 'Loading…' }) => { const t = useT(); return <div className="adm-loading" role="status"><span className="adm-spin" />{t(label)}</div>; };
+export const Alert = ({ tone = 'info', children }) => { const t = useT(); return <div className={`adm-alert ${tone}`} role={tone === 'danger' ? 'alert' : undefined}>{t(children)}</div>; };
+export const Empty = ({ title = 'Nothing to show', children }) => { const t = useT(); return <div className="adm-empty"><strong>{t(title)}</strong>{t(children)}</div>; };
 export function ErrorState({ error, onRetry, compact }) {
+  const t = useT();
   const forbidden = error && error.status === 403;
   return (
     <div className="adm-empty" role="alert">
-      <strong>{forbidden ? 'Access restricted' : 'This could not be loaded'}</strong>
-      {errorMessage(error)}
+      <strong>{forbidden ? t('Access restricted') : t('This could not be loaded')}</strong>
+      {t(errorMessage(error))}
       {onRetry && !forbidden && <div style={{ marginTop: compact ? 8 : 14 }}><Button variant="secondary" size="sm" onClick={onRetry}>Try again</Button></div>}
     </div>);
 }
@@ -61,11 +69,12 @@ export function Async({ state, empty, children }) {
 }
 
 export const Pagination = ({ pagination, onPage }) => {
+  const t = useT();
   if (!pagination) return null;
   const { page, pages, total } = pagination;
   return (
-    <nav className="adm-pager" aria-label="Pagination">
-      <span>{total} record{total === 1 ? '' : 's'} · page {page} of {pages}</span>
+    <nav className="adm-pager" aria-label={t('Pagination')}>
+      <span>{t(total === 1 ? '{total} record · page {page} of {pages}' : '{total} records · page {page} of {pages}', { total, page, pages })}</span>
       <span className="adm-row">
         <Button variant="secondary" size="sm" disabled={page <= 1} onClick={() => onPage(page - 1)}>Previous</Button>
         <Button variant="secondary" size="sm" disabled={page >= pages} onClick={() => onPage(page + 1)}>Next</Button>
@@ -73,61 +82,70 @@ export const Pagination = ({ pagination, onPage }) => {
     </nav>);
 };
 
-export const Table = ({ columns, rows, rowKey, empty = 'No records found' }) => (
-  rows.length === 0 ? <Empty title={empty} /> : (
+export const Table = ({ columns, rows, rowKey, empty = 'No records found' }) => {
+  const t = useT();
+  return rows.length === 0 ? <Empty title={empty} /> : (
     <div className="adm-tablewrap">
       <table className="adm-table">
-        <thead><tr>{columns.map((c) => <th key={c.key || c.label} scope="col">{c.label}</th>)}</tr></thead>
+        <thead><tr>{columns.map((c) => <th key={c.key || c.label} scope="col">{t(c.label)}</th>)}</tr></thead>
         <tbody>{rows.map((r) => <tr key={rowKey(r)}>{columns.map((c) => <td key={c.key || c.label}>{c.render(r)}</td>)}</tr>)}</tbody>
       </table>
-    </div>));
+    </div>);
+};
 
-export const DL = ({ items }) => (
-  <dl className="adm-dl">{items.filter(Boolean).map(([k, v]) => <React.Fragment key={k}><dt>{k}</dt><dd>{v ?? '—'}</dd></React.Fragment>)}</dl>
-);
-export const Tabs = ({ tabs, value, onChange }) => (
-  <div className="adm-tabs" role="tablist">{tabs.map((t) => <button key={t.key} role="tab" aria-selected={value === t.key} onClick={() => onChange(t.key)}>{t.label}</button>)}</div>
-);
-export const Chips = ({ items, empty = 'None' }) => (items && items.length ? <>{items.map((i) => <span className="adm-chip" key={i}>{i}</span>)}</> : <span className="adm-muted">{empty}</span>);
+export const DL = ({ items }) => {
+  const t = useT();
+  return <dl className="adm-dl">{items.filter(Boolean).map(([k, v]) => <React.Fragment key={k}><dt>{t(k)}</dt><dd>{typeof v === 'string' ? t(v) : (v ?? '—')}</dd></React.Fragment>)}</dl>;
+};
+export const Tabs = ({ tabs, value, onChange }) => {
+  const t = useT();
+  return <div className="adm-tabs" role="tablist">{tabs.map((x) => <button key={x.key} role="tab" aria-selected={value === x.key} onClick={() => onChange(x.key)}>{t(x.label)}</button>)}</div>;
+};
+export const Chips = ({ items, empty = 'None' }) => { const t = useT(); return (items && items.length ? <>{items.map((i) => <span className="adm-chip" key={i}>{t(i)}</span>)}</> : <span className="adm-muted">{t(empty)}</span>); };
 
 /* ---------------------------------------------------------------- form fields */
 export function Field({ label, error, hint, htmlFor, children }) {
+  const t = useT();
   return (
     <div className="adm-field">
       <label htmlFor={htmlFor}>{label}</label>
       {children}
-      {hint && !error && <span className="hint">{hint}</span>}
-      {error && <span className="err" role="alert">{error}</span>}
+      {hint && !error && <span className="hint">{t(hint)}</span>}
+      {error && <span className="err" role="alert">{t(error)}</span>}
     </div>);
 }
 let uid = 0;
 export function TextField({ label, name, value, onChange, error, hint, type = 'text', required, ...rest }) {
+  const t = useT();
   const [id] = useState(() => `f${(uid += 1)}`);
   return (
-    <Field label={required ? `${label} *` : label} error={error} hint={hint} htmlFor={id}>
+    <Field label={required ? `${t(label)} *` : t(label)} error={error} hint={hint} htmlFor={id}>
       <input id={id} name={name} type={type} value={value ?? ''} onChange={(e) => onChange(e.target.value)} className={error ? 'invalid' : ''} aria-invalid={Boolean(error)} {...rest} />
     </Field>);
 }
 export function TextArea({ label, value, onChange, error, hint, required, ...rest }) {
+  const t = useT();
   const [id] = useState(() => `f${(uid += 1)}`);
   return (
-    <Field label={required ? `${label} *` : label} error={error} hint={hint} htmlFor={id}>
-      <textarea id={id} value={value ?? ''} onChange={(e) => onChange(e.target.value)} className={error ? 'invalid' : ''} aria-invalid={Boolean(error)} {...rest} />
+    <Field label={required ? `${t(label)} *` : t(label)} error={error} hint={hint} htmlFor={id}>
+      <textarea id={id} value={value ?? ''} onChange={(e) => onChange(e.target.value)} className={error ? 'invalid' : ''} aria-invalid={Boolean(error)} {...rest} placeholder={t(rest.placeholder)} />
     </Field>);
 }
 export function Select({ label, value, onChange, options, error, hint, required, placeholder }) {
+  const t = useT();
   const [id] = useState(() => `f${(uid += 1)}`);
   return (
-    <Field label={required ? `${label} *` : label} error={error} hint={hint} htmlFor={id}>
+    <Field label={required ? `${t(label)} *` : t(label)} error={error} hint={hint} htmlFor={id}>
       <select id={id} value={value ?? ''} onChange={(e) => onChange(e.target.value)} className={error ? 'invalid' : ''}>
-        {placeholder !== undefined && <option value="">{placeholder}</option>}
-        {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+        {placeholder !== undefined && <option value="">{t(placeholder)}</option>}
+        {options.map((o) => <option key={o.value} value={o.value}>{t(o.label)}</option>)}
       </select>
     </Field>);
 }
 
 /* ---------------------------------------------------------------- modal */
 export function Modal({ title, onClose, children, footer, busy }) {
+  const t = useT();
   const ref = useRef(null);
   useEffect(() => {
     const prev = document.activeElement;
@@ -139,8 +157,8 @@ export function Modal({ title, onClose, children, footer, busy }) {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="adm-modal-back" onMouseDown={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}>
-      <div className="adm-modal" role="dialog" aria-modal="true" aria-label={title} ref={ref}>
-        <header><h2>{title}</h2></header>
+      <div className="adm-modal" role="dialog" aria-modal="true" aria-label={t(title)} ref={ref}>
+        <header><h2>{t(title)}</h2></header>
         <div className="body">{children}</div>
         <footer>{footer}</footer>
       </div>
@@ -153,6 +171,7 @@ export function Modal({ title, onClose, children, footer, busy }) {
  * onSubmit(values) must return a promise; server validation errors are shown next to the fields, other errors in the dialog.
  */
 export function ActionModal({ title, intro, confirmLabel = 'Confirm', tone = '', needReason = true, reasonLabel = 'Reason', fields = [], initial = {}, onSubmit, onClose }) {
+  const t = useT();
   const [values, setValues] = useState({ reason: '', ...initial });
   const [errors, setErrors] = useState({});
   const [fail, setFail] = useState(null);
@@ -174,7 +193,7 @@ export function ActionModal({ title, intro, confirmLabel = 'Confirm', tone = '',
   return (
     <Modal title={title} onClose={onClose} busy={busy}
       footer={<><Button variant="secondary" onClick={() => onClose(false)} disabled={busy}>Cancel</Button><Button variant={tone} busy={busy} onClick={submit}>{confirmLabel}</Button></>}>
-      {intro && <p style={{ marginTop: 0 }}>{intro}</p>}
+      {intro && <p style={{ marginTop: 0 }}>{t(intro)}</p>}
       {fail && <Alert tone="danger">{fail}</Alert>}
       {fields.map((f) => {
         const p = { key: f.name, label: f.label, value: values[f.name], onChange: set(f.name), error: errors[f.name], hint: f.hint, required: f.required };
@@ -183,7 +202,7 @@ export function ActionModal({ title, intro, confirmLabel = 'Confirm', tone = '',
         return <TextField {...p} type={f.type || 'text'} />;
       })}
       {needReason && <TextArea label={reasonLabel} required value={values.reason} onChange={set('reason')} error={errors.reason}
-        hint={`Recorded in the audit log (at least ${REASON_MIN} characters).`} />}
+        hint={t('Recorded in the audit log (at least {n} characters).', { n: REASON_MIN })} />}
     </Modal>);
 }
 

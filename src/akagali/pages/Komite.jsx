@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useT } from '../../lib/i18n.js';
+import T from '../../lib/T.jsx';
 import { api, errorMessage, fieldErrors } from '../../admin/lib/api.js';
 import { useAsync, useSubmit, useToast } from '../../admin/lib/hooks.jsx';
 import { formatDate } from '../../admin/lib/format.js';
@@ -32,20 +34,21 @@ function AddLeader({ initialVillage, villages, onClose, onDone }) {
         <TextField label="National ID" required value={v.nid} onChange={(x) => set('nid')(onlyNationalId(x))} error={errors.nid} {...nationalIdProps} hint="16 digits, numbers only" />
         <TextField label="Phone" required value={v.phone} onChange={set('phone')} error={errors.phone} inputMode="tel" />
         <TextField label="Username" required value={v.username} onChange={set('username')} error={errors.username} autoComplete="off" hint="The name the leader signs in with" />
-        <p className="akg-note">You do not set a password. You receive a one-time activation code to hand to the new leader in person; they choose their own password.</p>
+        <p className="akg-note"><T>You do not set a password. You receive a one-time activation code to hand to the new leader in person; they choose their own password.</T></p>
       </form>
     </Modal>);
 }
 
 function Activation({ result, onClose }) {
   const toast = useToast();
+  const t = useT();
   return (
     <Modal title="Leader added" onClose={onClose} footer={<Button onClick={onClose}>Done</Button>}>
-      <Alert tone="success">{result.username} is the new Umudugudu Leader of {result.umudugudu}.</Alert>
-      <p>Give this <strong>one-time activation code</strong> to the new leader in person. It is shown only now and is valid for {result.activation.valid_days} days.</p>
+      <Alert tone="success">{t('{u} is the new Umudugudu Leader of {v}.', { u: result.username, v: result.umudugudu })}</Alert>
+      <p>{t('Give this one-time activation code to the new leader in person. It is shown only now and is valid for {days} days.', { days: result.activation.valid_days })}</p>
       <div className="akg-code" data-testid="activation-code">{result.activation.code}</div>
-      <div className="adm-row"><Button variant="secondary" size="sm" onClick={() => { navigator.clipboard && navigator.clipboard.writeText(result.activation.code); toast('Code copied'); }}>Copy code</Button></div>
-      <p className="akg-note">The new leader opens <strong>/password-reset</strong>, chooses <em>“Mfite kode”</em>, and enters their username, this code and a password of their own. Then they sign in on the normal login page and reach their Umudugudu portal.</p>
+      <div className="adm-row"><Button variant="secondary" size="sm" onClick={() => { navigator.clipboard && navigator.clipboard.writeText(result.activation.code); toast(t('Code copied')); }}>Copy code</Button></div>
+      <p className="akg-note">{t('The new leader opens /password-reset, chooses “Mfite kode”, and enters their username, this code and a password of their own. Then they sign in on the normal login page and reach their Umudugudu portal.')}</p>
     </Modal>);
 }
 
@@ -61,7 +64,7 @@ function EndTerm({ member, onClose, onDone }) {
   return (
     <Modal title={`End term: ${member.name}`} onClose={onClose} busy={busy} footer={<><Button variant="secondary" onClick={onClose}>Cancel</Button><Button variant="danger" busy={busy} onClick={save}>End term</Button></>}>
       {fail && <Alert tone="danger">{fail}</Alert>}
-      <p>The account is deactivated and the Umudugudu has no leader until you add one. This is recorded in the audit log.</p>
+      <p><T>The account is deactivated and the Umudugudu has no leader until you add one. This is recorded in the audit log.</T></p>
       <TextArea label="Reason" required value={reason} onChange={setReason} error={errors.reason} />
     </Modal>);
 }
@@ -69,6 +72,7 @@ function EndTerm({ member, onClose, onDone }) {
 export default function Komite() {
   const { structure } = usePortal();
   const toast = useToast();
+  const t = useT();
   const state = useAsync(() => api.get('/akagali/komite').then((r) => r.data), []);
   const [adding, setAdding] = useState(null);     // null | { village }
   const [ending, setEnding] = useState(null);
@@ -83,12 +87,12 @@ export default function Komite() {
       <Async state={state}>{(rows) => (
         <>{rows.map((k) => (
           <Card key={k.village_code} title={k.umudugudu} actions={!k.has_leader && <Button size="sm" onClick={() => setAdding({ village: k.village_code })}>Ongeramo umuyobozi</Button>}>
-            {k.members.length === 0 ? <p className="akg-vacant">No leader yet. Use “Ongeramo umuyobozi” to add one.</p> : (
+            {k.members.length === 0 ? <p className="akg-vacant"><T>No leader yet. Use “Ongeramo umuyobozi” to add one.</T></p> : (
               <Table rowKey={(m) => m.assignment_id} columns={[
                 { label: 'Name', render: (m) => <strong>{m.name || '—'}</strong> },
-                { label: 'Position', render: (m) => positionLabel(m.position) },
+                { label: 'Position', render: (m) => t(positionLabel(m.position)) },
                 { label: 'Contact', render: (m) => m.phone || '—' },
-                { label: 'Account', render: (m) => <Badge tone={m.account_status === 'active' ? 'success' : 'secondary'}>{m.account_status}{m.awaiting_activation ? ' · awaiting activation' : ''}</Badge> },
+                { label: 'Account', render: (m) => <Badge tone={m.account_status === 'active' ? 'success' : 'secondary'}>{t(m.account_status) + (m.awaiting_activation ? ` · ${t('awaiting activation')}` : '')}</Badge> },
                 { label: 'Assignment', render: (m) => <><Badge tone={m.assignment_status === 'active' ? 'success' : 'warning'}>{m.assignment_status}</Badge> <Badge tone={m.verified ? 'success' : 'warning'}>{m.verified ? 'verified' : 'awaiting verification'}</Badge></> },
                 { label: 'Since', render: (m) => (m.start_date ? formatDate(m.start_date) : '—') },
                 { label: '', render: (m) => (m.is_umudugudu_leader && (

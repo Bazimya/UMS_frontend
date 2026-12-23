@@ -1,4 +1,5 @@
 import React from 'react';
+import T from '../../lib/T.jsx';
 import { api } from '../../admin/lib/api.js';
 import { Link, useAsync } from '../../admin/lib/hooks.jsx';
 import { formatDate } from '../../admin/lib/format.js';
@@ -19,8 +20,8 @@ export default function VillageDetail({ params }) {
         <div className="adm-grid c2" style={{ marginTop: 16 }}>
           <Card title="Status"><p style={{ marginTop: 0 }}><Flags flags={v.pending} /></p>
             <DL items={[['Adults without a National ID', v.adults_without_id], ['Duplicate National IDs to review', v.duplicate_ids]]} /></Card>
-          <Card title="Komite Nyobozi" actions={<Link to="/akagali/komite">Manage</Link>}>
-            <Table rowKey={(m) => m.assignment_id} empty="No leader yet" rows={v.committee} columns={[{ label: 'Name', render: (m) => m.name || '—' }, { label: 'Position', render: (m) => positionLabel(m.position) },
+          <Card title="Komite Nyobozi" actions={<Link to="/akagali/komite"><T>Manage</T></Link>}>
+            <Table rowKey={(m) => m.assignment_id} empty="No leader yet" rows={v.committee} columns={[{ label: 'Name', render: (m) => m.name || '—' }, { label: 'Position', render: (m) => <T>{positionLabel(m.position)}</T> },
               { label: 'Status', render: (m) => <Badge tone={m.verified ? 'success' : 'warning'}>{m.verified ? 'verified' : 'awaiting verification'}</Badge> }, { label: 'Since', render: (m) => (m.since ? formatDate(m.since) : '—') }]} />
           </Card>
           <Card title="Isibo"><Table rowKey={(i) => i.code} empty="No Isibo yet" rows={v.isibo_units} columns={[{ label: 'Isibo', render: (i) => i.name }, { label: 'Households', render: (i) => i.households }, { label: 'Residents', render: (i) => i.residents }]} /></Card>

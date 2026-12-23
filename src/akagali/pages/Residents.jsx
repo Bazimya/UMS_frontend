@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useT } from '../../lib/i18n.js';
+import T from '../../lib/T.jsx';
 import { api, errorMessage, fieldErrors } from '../../admin/lib/api.js';
 import { useAsync, useRouter, useSubmit, useToast } from '../../admin/lib/hooks.jsx';
 import { Alert, Async, Badge, Button, Card, DL, Modal, PageHeader, Pagination, Select, Table, Tabs, TextArea, TextField } from '../../admin/components/ui.jsx';
@@ -8,6 +10,7 @@ const where = (v) => (v ? `${v.name}` : '—');
 
 function Household({ id, onClose }) {
   const toast = useToast();
+  const t = useT();
   const state = useAsync(() => api.get(`/akagali/households/${id}`).then((r) => r.data), [id]);
   const [asking, setAsking] = useState(false);
   const [message, setMessage] = useState('');
@@ -15,7 +18,7 @@ function Household({ id, onClose }) {
   const [fail, setFail] = useState(null);
   const [send, busy] = useSubmit(async () => {
     setFail(null);
-    try { await api.post(`/akagali/households/${id}/corrections`, { message }); toast('Correction request sent to the Umudugudu Leader'); setAsking(false); setMessage(''); }
+    try { await api.post(`/akagali/households/${id}/corrections`, { message }); toast(t('Correction request sent to the Umudugudu Leader')); setAsking(false); setMessage(''); }
     catch (e) { setErrors(fieldErrors(e)); setFail(e.status === 422 ? null : errorMessage(e)); }
   });
   return (
@@ -23,10 +26,10 @@ function Household({ id, onClose }) {
       <Async state={state}>{(h) => (
         <>
           <DL items={[['House', h.house], ['Umudugudu', where(h.village)], ['Isibo', where(h.isibo)], ['Category', h.category]]} />
-          <Table rowKey={(m) => m.resident_no || m.name} rows={h.members} empty="No members" columns={[{ label: 'Name', render: (m) => m.name }, { label: 'Relationship', render: (m) => m.relationship },
-            { label: 'Gender', render: (m) => m.gender }, { label: 'Age', render: (m) => m.age }, { label: 'National ID', render: (m) => m.national_id || <span className="adm-muted">none on record</span> },
+          <Table rowKey={(m) => m.resident_no || m.name} rows={h.members} empty="No members" columns={[{ label: 'Name', render: (m) => m.name }, { label: 'Relationship', render: (m) => t(m.relationship) },
+            { label: 'Gender', render: (m) => t(m.gender) }, { label: 'Age', render: (m) => m.age }, { label: 'National ID', render: (m) => m.national_id || <span className="adm-muted"><T>none on record</T></span> },
             { label: 'Status', render: (m) => <Badge tone={m.status === 'active' ? 'success' : 'secondary'}>{m.status}</Badge> }]} />
-          <p className="akg-note">This information is read-only for you. If something is wrong, ask the Umudugudu Leader to correct it.</p>
+          <p className="akg-note"><T>This information is read-only for you. If something is wrong, ask the Umudugudu Leader to correct it.</T></p>
           {!asking ? <Button variant="secondary" onClick={() => setAsking(true)}>Request a correction</Button> : (
             <form onSubmit={(e) => { e.preventDefault(); send(); }}>
               {fail && <Alert tone="danger">{fail}</Alert>}
@@ -40,6 +43,7 @@ function Household({ id, onClose }) {
 
 export default function Residents() {
   const { structure } = usePortal();
+  const t = useT();
   const { search } = useRouter();
   const init = new URLSearchParams(search);
   const [tab, setTab] = useState(init.get('tab') === 'residents' ? 'residents' : 'households');
@@ -71,7 +75,7 @@ export default function Residents() {
               { label: '', render: (x) => <Button size="sm" variant="secondary" onClick={() => setOpen(x.id)}>View family</Button> }]} />
           ) : (
             <Table rowKey={(x) => `${x.household_id}-${x.resident_no || x.name}`} rows={r.data} empty="No residents found" columns={[{ label: 'Name', render: (x) => <strong>{x.name}</strong> }, { label: 'Resident no.', render: (x) => x.resident_no },
-              { label: 'Gender', render: (x) => x.gender }, { label: 'Age', render: (x) => x.age }, { label: 'Relationship', render: (x) => x.relationship }, { label: 'National ID', render: (x) => x.national_id || '—' },
+              { label: 'Gender', render: (x) => t(x.gender) }, { label: 'Age', render: (x) => x.age }, { label: 'Relationship', render: (x) => t(x.relationship) }, { label: 'National ID', render: (x) => x.national_id || '—' },
               { label: 'Umudugudu / Isibo', render: (x) => `${x.village.name} / ${where(x.isibo)}` }, { label: '', render: (x) => <Button size="sm" variant="secondary" onClick={() => setOpen(x.household_id)}>Household</Button> }]} />)}
           <Pagination pagination={r.pagination} onPage={setPage} />
         </Card>)}

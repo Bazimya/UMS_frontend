@@ -4,6 +4,8 @@ import './admin.css';
 import { api, setUnauthorizedHandler } from './lib/api.js';
 import { AuthCtx, Link, RouterProvider, ToastProvider, useRouter } from './lib/hooks.jsx';
 import { landingPath, visibleNav, ROLE_LABEL } from './lib/permissions.js';
+import { useT } from '../lib/i18n.js';
+import LangToggle from '../lib/LangToggle.jsx';
 import { Button, ErrorState, Icon, Loading, Alert, Empty } from './components/ui.jsx';
 
 const pages = {
@@ -21,6 +23,7 @@ const pages = {
 };
 
 function Shell({ me, onLogout }) {
+  const t = useT();
   const { match, pathname } = useRouter();
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState(() => localStorage.getItem('ums-admin-theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
@@ -33,28 +36,29 @@ function Shell({ me, onLogout }) {
   return (
     <div className="adm" data-theme={theme}>
       <div className="adm-shell">
-        <aside className={`adm-sidebar${open ? ' open' : ''}`} aria-label="Administration menu">
-          <div className="adm-brand"><span className="logo">U</span>UMS Admin</div>
+        <aside className={`adm-sidebar${open ? ' open' : ''}`} aria-label={t('Administration menu')}>
+          <div className="adm-brand"><span className="logo">U</span>{t('UMS Admin')}</div>
           <nav className="adm-nav">
             {nav.map((n) => (
-              <Link key={n.key} to={n.to} aria-current={match && match.route.nav === n.key ? 'page' : undefined}><Icon name={n.icon} />{n.label}</Link>))}
+              <Link key={n.key} to={n.to} aria-current={match && match.route.nav === n.key ? 'page' : undefined}><Icon name={n.icon} />{t(n.label)}</Link>))}
           </nav>
         </aside>
         <div className={`adm-scrim${open ? ' open' : ''}`} onClick={() => setOpen(false)} />
         <div className="adm-main">
           <header className="adm-topbar">
-            <button className="adm-btn secondary sm adm-burger" aria-label="Open menu" onClick={() => setOpen(true)}><Icon name="menu" /></button>
+            <button className="adm-btn secondary sm adm-burger" aria-label={t('Open menu')} onClick={() => setOpen(true)}><Icon name="menu" /></button>
             <span className="grow" />
-            <button className="adm-btn secondary sm" onClick={toggle} aria-label="Switch light/dark theme"><Icon name="moon" /></button>
+            <LangToggle />
+            <button className="adm-btn secondary sm" onClick={toggle} aria-label={t('Switch light/dark theme')}><Icon name="moon" /></button>
             <Link to="/admin/profile" style={{ textAlign: 'right', lineHeight: 1.2 }}>
-              <strong>{name}</strong><br /><span className="adm-muted adm-small">{me.roles.map((r) => ROLE_LABEL[r.role] || r.role).join(', ')}</span>
+              <strong>{name}</strong><br /><span className="adm-muted adm-small">{me.roles.map((r) => t(ROLE_LABEL[r.role] || r.role)).join(', ')}</span>
             </Link>
-            <Button variant="secondary" size="sm" onClick={onLogout}><Icon name="logout" /> Sign out</Button>
+            <Button variant="secondary" size="sm" onClick={onLogout}><Icon name="logout" /> {t('Sign out')}</Button>
           </header>
           <main className="adm-content">
-            {me.must_change_password && <Alert tone="warning">Your password was set by an administrator. Please <Link to="/admin/profile">change it</Link> now.</Alert>}
+            {me.must_change_password && <Alert tone="warning">{t('Your password was set by an administrator. Please')} <Link to="/admin/profile">{t('change it')}</Link> {t('now.')}</Alert>}
             <Suspense fallback={<Loading />}>
-              {!match ? <Empty title="Page not found">This administration page does not exist. <Link to={landingPath(me)}>Go to the start page</Link></Empty>
+              {!match ? <Empty title="Page not found">{t('This administration page does not exist.')} <Link to={landingPath(me)}>{t('Go to the start page')}</Link></Empty>
                 : !allowed ? <ErrorState error={{ status: 403, message: 'Your account has no access to this section.' }} />
                   : <Page key={pathname} route={match.route} params={match.params} />}
             </Suspense>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useT } from '../../lib/i18n.js';
 import { api, errorMessage } from '../../admin/lib/api.js';
 import { useAsync, useToast } from '../../admin/lib/hooks.jsx';
 import { formatDateTime } from '../../admin/lib/format.js';
@@ -10,6 +11,7 @@ const TYPE = { leader_added: 'Leader', leader_ended: 'Leader', activity: 'Activi
 export default function Notifications() {
   const { refreshUnread } = usePortal();
   const toast = useToast();
+  const t = useT();
   const [tab, setTab] = useState('all');
   const state = useAsync(() => api.get('/akagali/notifications', { unread: tab === 'unread' }), [tab]);
   const done = () => { state.reload(); refreshUnread(); };

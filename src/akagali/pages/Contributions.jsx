@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
+import T from '../../lib/T.jsx';
 import { api } from '../../admin/lib/api.js';
 import { useAsync } from '../../admin/lib/hooks.jsx';
 import { Async, Card, PageHeader, Select, StatCard, Table } from '../../admin/components/ui.jsx';
 import { usePortal } from '../portal.js';
 import { money } from '../lib/routes.js';
 
-const cell = (t, h) => `${t.households_paid} of ${h}`;
+const cell = (p, h) => <T vars={{ n: p.households_paid, h }}>{'{n} of {h}'}</T>;
 
 export default function Contributions() {
   const { structure } = usePortal();
@@ -31,7 +32,7 @@ export default function Contributions() {
               { label: 'Months paid (all three)', render: (r) => r.igiceri.months_paid + r.isuku.months_paid + r.umutekano.months_paid }]} />
           </Card>
           <Card title="Mobile-money payments by outcome" flush>
-            <Table rowKey={(p) => `${p.title}-${p.status}`} rows={d.payments} empty="No payments recorded" columns={[{ label: 'Contribution', render: (p) => p.title }, { label: 'Outcome', render: (p) => p.status },
+            <Table rowKey={(p) => `${p.title}-${p.status}`} rows={d.payments} empty="No payments recorded" columns={[{ label: 'Contribution', render: (p) => p.title }, { label: 'Outcome', render: (p) => <T>{p.status}</T> },
               { label: 'Payments', render: (p) => p.count }, { label: 'Amount', render: (p) => money(p.amount) }]} />
           </Card>
         </>)}

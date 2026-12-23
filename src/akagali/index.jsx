@@ -7,6 +7,9 @@ import { AuthCtx, Link, RouterProvider, ToastProvider, useRouter } from '../admi
 import { Alert, Button, Empty, ErrorState, Icon, Loading } from '../admin/components/ui.jsx';
 import { NAV, canUsePortal, matchRoute } from './lib/routes.js';
 import { PortalCtx } from './portal.js';
+import { useT } from '../lib/i18n.js';
+import LangToggle from '../lib/LangToggle.jsx';
+import T from '../lib/T.jsx';
 
 const pages = {
   dashboard: lazy(() => import('./pages/Dashboard.jsx')),
@@ -24,6 +27,7 @@ const pages = {
 };
 
 function Shell({ me, unread, onLogout, theme, toggleTheme }) {
+  const t = useT();
   const { pathname } = useRouter();
   const [open, setOpen] = useState(false);
   useEffect(() => { setOpen(false); }, [pathname]);
@@ -34,28 +38,29 @@ function Shell({ me, unread, onLogout, theme, toggleTheme }) {
   return (
     <div className="adm" data-theme={theme}>
       <div className="adm-shell">
-        <aside className={`adm-sidebar${open ? ' open' : ''}`} aria-label="Akagali Leader menu">
-          <div className="adm-brand"><span className="logo">U</span><span>UMS<span className="akg-brand-sub">Akagali Leader</span></span></div>
+        <aside className={`adm-sidebar${open ? ' open' : ''}`} aria-label={t('Akagali Leader menu')}>
+          <div className="adm-brand"><span className="logo">U</span><span>UMS<span className="akg-brand-sub">{t('Akagali Leader')}</span></span></div>
           <nav className="adm-nav">
             {NAV.map((n) => (
               <Link key={n.key} to={n.to} aria-current={match && match.route.nav === n.key ? 'page' : undefined}>
-                <Icon name={n.icon} />{n.label}{n.key === 'notifications' && unread > 0 && <span className="akg-badge" aria-label={`${unread} unread`}>{unread}</span>}
+                <Icon name={n.icon} />{t(n.label)}{n.key === 'notifications' && unread > 0 && <span className="akg-badge" aria-label={t('{n} unread', { n: unread })}>{unread}</span>}
               </Link>))}
           </nav>
         </aside>
         <div className={`adm-scrim${open ? ' open' : ''}`} onClick={() => setOpen(false)} />
         <div className="adm-main">
           <header className="adm-topbar">
-            <button className="adm-btn secondary sm adm-burger" aria-label="Open menu" onClick={() => setOpen(true)}><Icon name="menu" /></button>
+            <button className="adm-btn secondary sm adm-burger" aria-label={t('Open menu')} onClick={() => setOpen(true)}><Icon name="menu" /></button>
             <span className="grow" />
-            <button className="adm-btn secondary sm" onClick={toggleTheme} aria-label="Switch light/dark theme"><Icon name="moon" /></button>
-            <Link to="/akagali/profile" style={{ textAlign: 'right', lineHeight: 1.2 }}><strong>{name}</strong><br /><span className="adm-muted adm-small">Akagali Leader{area ? ` · ${area}` : ''}</span></Link>
-            <Button variant="secondary" size="sm" onClick={onLogout}><Icon name="logout" /> Sign out</Button>
+            <LangToggle />
+            <button className="adm-btn secondary sm" onClick={toggleTheme} aria-label={t('Switch light/dark theme')}><Icon name="moon" /></button>
+            <Link to="/akagali/profile" style={{ textAlign: 'right', lineHeight: 1.2 }}><strong>{name}</strong><br /><span className="adm-muted adm-small">{t('Akagali Leader')}{area ? ` · ${area}` : ''}</span></Link>
+            <Button variant="secondary" size="sm" onClick={onLogout}><Icon name="logout" /> {t('Sign out')}</Button>
           </header>
           <main className="adm-content">
-            {me.must_change_password && <Alert tone="warning">Your password was set by an administrator. Please <Link to="/akagali/profile">change it</Link> now.</Alert>}
+            {me.must_change_password && <Alert tone="warning">{t('Your password was set by an administrator. Please')} <Link to="/akagali/profile">{t('change it')}</Link> {t('now.')}</Alert>}
             <Suspense fallback={<Loading />}>
-              {!match ? <Empty title="Page not found">This page does not exist. <Link to="/akagali">Go to the dashboard</Link></Empty> : <Page key={pathname} route={match.route} params={match.params} />}
+              {!match ? <Empty title="Page not found">{t('This page does not exist.')} <Link to="/akagali">{t('Go to the dashboard')}</Link></Empty> : <Page key={pathname} route={match.route} params={match.params} />}
             </Suspense>
           </main>
         </div>
@@ -91,7 +96,7 @@ function Gate() {
   if (state.status === 'denied') {
     return (
       <div className="adm"><div className="adm-content"><Empty title="This portal is for Akagali Leaders">
-        Your account does not have access to the Akagali Leader portal. <a href="/admin">Go to the administration area</a> or <a href="/Login">sign in with another account</a>.</Empty></div></div>);
+        <T>Your account does not have access to the Akagali Leader portal.</T> <a href="/admin"><T>Go to the administration area</T></a> <T>or</T> <a href="/Login"><T>sign in with another account</T></a>.</Empty></div></div>);
   }
   const logout = async () => { try { await api.post('/auth/logout'); } catch (_) { /* session may already be gone */ } window.location.replace('/Login'); };
   const toggleTheme = () => { const t = theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('ums-admin-theme', t); setTheme(t); };

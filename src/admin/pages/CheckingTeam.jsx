@@ -3,7 +3,7 @@ import { api } from '../lib/api.js';
 import { Link, useAsync, useAuth } from '../lib/hooks.jsx';
 import { can, RESPONSIBILITY_LABEL } from '../lib/permissions.js';
 import { fullName } from '../lib/format.js';
-import { Async, Badge, Card, Chips, LinkButton, PageHeader, Pagination, Select, StatusBadge, Table, TextField } from '../components/ui.jsx';
+import { Async, Badge, Button, Card, Chips, LinkButton, PageHeader, Pagination, Select, StatusBadge, Table, TextField } from '../components/ui.jsx';
 
 export default function CheckingTeam() {
   const { me } = useAuth();
@@ -29,7 +29,7 @@ export default function CheckingTeam() {
           <Select label="Status" value={f.status} onChange={set('status')} placeholder="Any status" options={['ACTIVE', 'INACTIVE'].map((v) => ({ value: v, label: v[0] + v.slice(1).toLowerCase() }))} />
           <Select label="Responsibility" value={f.responsibility} onChange={set('responsibility')} placeholder="Any"
             options={Object.entries(RESPONSIBILITY_LABEL).map(([value, label]) => ({ value, label }))} />
-          <button className="adm-btn" type="submit">Filter</button>
+          <Button type="submit">Filter</Button>
         </form>
         <Async state={s}>
           {(r) => (
